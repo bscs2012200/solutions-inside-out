@@ -98,6 +98,11 @@ export default function Footer() {
     Contact
   </h4>
 
+  <div>
+  <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
+    Contact
+  </h4>
+
   <div className="mt-4 flex flex-col gap-3">
     <a
       href="mailto:solutionsio.pk@gmail.com"
@@ -115,6 +120,7 @@ export default function Footer() {
       <ArrowUpRight size={16} />
     </a>
   </div>
+</div>
 </div>
       </div>
 
