@@ -13,7 +13,7 @@ const socialLinks = [
   },
   {
     name: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/solutions.io/",
     svg: (
       <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
         <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.75-3.25a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
@@ -102,7 +102,7 @@ export default function Footer() {
             href="mailto:hello@solutionsinsideout.com"
             className="mt-4 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white"
           >
-            hello@solutionsinsideout.com <ArrowUpRight size={16} />
+            solutionsio.pk@gmail.com <ArrowUpRight size={16} />
           </a>
         </div>
       </div>
