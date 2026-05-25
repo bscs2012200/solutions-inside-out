@@ -22,7 +22,7 @@ const socialLinks = [
   },
   {
     name: "Facebook",
-    href: "#",
+    href: "https://www.facebook.com/solutionsiopak",
     svg: (
       <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
         <path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.7.3-1 1-1z" />
