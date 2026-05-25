@@ -104,6 +104,12 @@ export default function Footer() {
           >
             solutionsio.pk@gmail.com <ArrowUpRight size={16} />
           </a>
+          <a
+            href="mailto:hello@solutionsinsideout.com"
+            className="mt-4 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white"
+          >
+            +92-334-3808790 <ArrowUpRight size={16} />
+          </a>
         </div>
       </div>
 
