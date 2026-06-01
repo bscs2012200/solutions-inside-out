@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  allowedDevOrigins: ["172.16.3.162"],
+  allowedDevOrigins: ["172.16.3.121"],
 };
 
 export default nextConfig;
