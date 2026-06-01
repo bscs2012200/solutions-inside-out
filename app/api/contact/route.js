@@ -4,7 +4,19 @@ export async function POST(req) {
   try {
     const { name, email, message } = await req.json();
 
-   
+    console.log("===== ENV DEBUG START =====");
+    console.log("GMAIL_USER:", process.env.GMAIL_USER);
+    console.log(
+      "GMAIL_APP_PASSWORD:",
+      process.env.GMAIL_APP_PASSWORD ? "FOUND" : "MISSING"
+    );
+    console.log(
+      "GMAIL_APP_PASSWORD_LENGTH:",
+      process.env.GMAIL_APP_PASSWORD
+        ? process.env.GMAIL_APP_PASSWORD.length
+        : 0
+    );
+    console.log("===== ENV DEBUG END =====");
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
