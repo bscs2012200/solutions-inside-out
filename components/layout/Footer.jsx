@@ -93,35 +93,33 @@ export default function Footer() {
           </div>
         </div>
 
-       <div>
-  <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
-    Contact
-  </h4>
+        <div>
 
-  <div>
-  <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
-    Contact
-  </h4>
 
-  <div className="mt-4 flex flex-col gap-3">
-    <a
-      href="mailto:solutionsio.pk@gmail.com"
-      className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white"
-    >
-      solutionsio.pk@gmail.com
-      <ArrowUpRight size={16} />
-    </a>
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
+              Contact
+            </h4>
 
-    <a
-      href="tel:+923343808790"
-      className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white"
-    >
-      +92-334-3808790
-      <ArrowUpRight size={16} />
-    </a>
-  </div>
-</div>
-</div>
+            <div className="mt-4 flex flex-col gap-3">
+              <a
+                href="mailto:solutionsio.pk@gmail.com"
+                className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white"
+              >
+                solutionsio.pk@gmail.com
+                <ArrowUpRight size={16} />
+              </a>
+
+              <a
+                href="tel:+923343808790"
+                className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white"
+              >
+                +92-334-3808790
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/35">
