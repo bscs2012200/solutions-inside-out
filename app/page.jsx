@@ -675,6 +675,7 @@ export default function HomePage() {
         </div>
       </section>
 
+    
       {/* ════════════════════ SERVICES ════════════════════ */}
       <section id="services" className="relative px-6 py-32 md:py-44">
         {/* Background accent */}
@@ -802,6 +803,47 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+        {/* ════════════════════ TECHNOLOGIES ════════════════════ */}
+      <section className="relative px-6 pb-20 pt-4 md:pb-28">
+        <div className="mx-auto max-w-7xl rounded-[32px] border border-white/[0.06] bg-white/[0.025] p-6 shadow-[0_0_60px_rgba(220,38,38,0.04)] backdrop-blur-sm md:p-8">
+          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <SectionLabel label="Technologies" />
+
+              <SplitHeading
+                text="Modern Stack We Use"
+                className="text-[clamp(2rem,4.5vw,3rem)] font-black leading-[1.02] tracking-[-0.04em]"
+              />
+            </div>
+
+            <p className="max-w-md text-[13.5px] leading-relaxed text-white/35">
+              From responsive frontends to scalable backends and mobile apps, we build with the tools that keep products fast, elegant, and future-ready.
+            </p>
+          </div>
+
+          <div className="relative overflow-hidden rounded-[24px] border border-white/[0.06] bg-black/20 px-4 py-5">
+            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-[#060606] to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-[#060606] to-transparent" />
+
+            <div className="tech-slider-track flex w-max items-center gap-4">
+              {[...technologies, ...technologies].map((tech, i) => (
+                <div
+                  key={`${tech.name}-${i}`}
+                  className="tech-slide flex h-16 min-w-[170px] flex-col items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-5 text-[11px] font-semibold tracking-[0.16em] text-white/70 uppercase backdrop-blur-sm transition-all duration-500"
+                  style={{ borderColor: `${tech.accent}30` }}
+                >
+                  <div className="flex items-center justify-center" style={{ color: tech.accent }}>
+                    {tech.icon}
+                  </div>
+                  <span>{tech.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       {/* ════════════════════ STATS ════════════════════ */}
       <section className="relative px-6 py-28 md:py-36">
@@ -1143,7 +1185,7 @@ export default function HomePage() {
       </section>
 
       {/* ════════════════════ NEWSLETTER ════════════════════ */}
-      <section className="px-6 py-20">
+      {/* <section className="px-6 py-20">
         <motion.div
           initial={{
             opacity: 0,
@@ -1200,7 +1242,7 @@ export default function HomePage() {
             </div>
           </div>
         </motion.div>
-      </section>
+      </section> */}
 
       {/* ════════════════════ CTA ════════════════════ */}
       <section id="contact" className="px-6 pb-32 pt-10">
