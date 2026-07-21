@@ -1,5 +1,8 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 const socialLinks = [
   {
@@ -40,11 +43,40 @@ const socialLinks = [
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-black">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-3 md:px-8">
-        <div>
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-50px" }}
+        className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-3 md:px-8"
+      >
+        <motion.div variants={itemVariants}>
           <Image
             src="/assets/Picture1.png"
             alt="Logo"
@@ -60,42 +92,56 @@ export default function Footer() {
           </p>
 
           <div className="mt-6 flex items-center gap-3">
-            {socialLinks.map((item) => (
-              <a
+            {socialLinks.map((item, i) => (
+              <motion.a
                 key={item.name}
                 href={item.href}
                 aria-label={item.name}
+                initial={{ opacity: 0, scale: 0.7 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{
+                  delay: 0.3 + i * 0.08,
+                  duration: 0.4,
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 20,
+                }}
+                whileHover={{
+                  scale: 1.15,
+                  y: -2,
+                  transition: { duration: 0.2 },
+                }}
+                whileTap={{ scale: 0.9 }}
                 className="group flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-white/50 transition duration-300 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400"
               >
                 <span className="transition duration-300 group-hover:scale-110">
                   {item.svg}
                 </span>
-              </a>
+              </motion.a>
             ))}
           </div>
-        </div>
+        </motion.div>
 
-        <div>
+        <motion.div variants={itemVariants}>
           <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
             Company
           </h4>
 
           <div className="mt-4 flex flex-col gap-3 text-sm text-white/60">
-            <a href="#services" className="hover:text-white">
+            <a href="#services" className="transition-colors duration-200 hover:text-white">
               Services
             </a>
-            <a href="#work" className="hover:text-white">
+            <a href="#work" className="transition-colors duration-200 hover:text-white">
               Work
             </a>
-            <a href="#process" className="hover:text-white">
+            <a href="#process" className="transition-colors duration-200 hover:text-white">
               Process
             </a>
           </div>
-        </div>
+        </motion.div>
 
-        <div>
-
-
+        <motion.div variants={itemVariants}>
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
               Contact
@@ -119,12 +165,29 @@ export default function Footer() {
               </a>
             </div>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      <div className="border-t border-white/10 py-5 text-center text-xs text-white/35">
+      {/* Animated divider */}
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-7xl origin-center"
+      >
+        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.3, duration: 0.5 }}
+        className="py-5 text-center text-xs text-white/35"
+      >
         © {new Date().getFullYear()} Solutions Inside Out. All rights reserved.
-      </div>
+      </motion.div>
     </footer>
   );
 }

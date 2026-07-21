@@ -24,6 +24,7 @@ import {
   Smartphone,
   Layers,
   CheckCircle2,
+  ChevronDown,
 } from "lucide-react";
 
 import {
@@ -36,9 +37,6 @@ import {
   useSpring,
   AnimatePresence,
 } from "framer-motion";
-
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import Lenis from "lenis";
 
@@ -189,115 +187,81 @@ const technologies = [
     name: "HTML5",
     accent: "#e34f26",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <path d="M3 2l1.8 18.2L12 23l7.2-2.8L21 2H3Z" fill="#E34F26" />
-        <path d="M12 5.2v13.2l5.2-1.6 1-10.8H12Z" fill="#EF652A" />
-        <path d="M12 8.5H7.8l.4 4.6H12v-2.8Zm0 5.4H8.4l.4 4.5 3.2 1v-2.8Z" fill="#FFF" />
-      </svg>
+      <img src="/assets/html5.png" alt="html5" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "CSS3",
     accent: "#1572b6",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <path d="M3 2l1.8 18.2L12 23l7.2-2.8L21 2H3Z" fill="#1572B6" />
-        <path d="M18 4.6H6l.4 4.6h10.8l-.6 6-4.1 1.4-4.1-1.4-.3-2.9h-3l.6 6.8 7.4 2.5 7.4-2.5.9-9.3H8.8l-.3-3.2h10.2l-.2-1.8Z" fill="#33A9DC" />
-      </svg>
+      <img src="/assets/css3.png" alt="css" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "JavaScript",
     accent: "#f7df1e",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <path d="M3 2h18v20H3z" fill="#F7DF1E" />
-        <path d="M8.8 17.4c.3 1 1.3 1.6 2.9 1.6 1.4 0 2.4-.7 2.4-1.7 0-.9-.6-1.5-2-2.1l-.7-.3c-2-.8-3.2-1.8-3.2-3.8 0-1.9 1.5-3.4 3.9-3.4 1.7 0 2.9.6 3.7 2.2l-2 1.3c-.4-.8-.8-1.1-1.7-1.1-.8 0-1.3.5-1.3 1.2 0 .8.5 1.1 1.8 1.6l.7.3c2.3.9 3.5 1.8 3.5 3.9 0 2.2-1.7 3.4-4.1 3.4-2.3 0-3.8-.9-4.4-2.5l2.1-1.2Z" fill="#000" />
-      </svg>
+      <img src="/assets/javascript.png" alt="js" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "PHP",
     accent: "#777bb3",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <path d="M8.5 4.4c-2.6 0-4.7 1.9-4.7 4.3 0 2.5 2 4.4 4.6 4.4h1.1v2c0 1.8 1.3 2.7 3.2 2.7 1.2 0 2.2-.3 3.2-.8l1.2 2.2a10 10 0 0 1-4.8 1.1c-3.6 0-6.1-2-6.1-5.2V4.4Zm7.8 0c2.7 0 4.7 1.9 4.7 4.3 0 2.5-2 4.4-4.6 4.4h-1.1v2c0 1.8-1.3 2.7-3.2 2.7-1.2 0-2.2-.3-3.2-.8l-1.2 2.2a10 10 0 0 0 4.8 1.1c3.6 0 6.1-2 6.1-5.2V4.4Z" fill="#777BB3" />
-      </svg>
+      <img src="/assets/php.png" alt="php" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "React",
     accent: "#61dafb",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <circle cx="12" cy="12" r="2.6" fill="#61DAFB" />
-        <path d="M12 3.2c3.7 0 6.9 1.8 8.7 4.7-1.9 2.8-5.2 4.4-8.7 4.4-3.5 0-6.8-1.6-8.7-4.4 1.8-2.9 5-4.7 8.7-4.7Zm0 8.6c3.7 0 6.9 1.8 8.7 4.7-1.9 2.9-5.2 4.7-8.7 4.7-3.5 0-6.8-1.8-8.7-4.7 1.8-2.9 5-4.7 8.7-4.7Z" stroke="#61DAFB" strokeWidth="1.8" />
-      </svg>
+      <img src="/assets/react.png" alt="react" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "Node.js",
     accent: "#68a063",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <path d="M12 3 5 7v10l7 4 7-4V7l-7-4Z" fill="#3C873A" />
-        <path d="M12 6.2 8 8.3v7.4l4 2.1 4-2.1V8.3l-4-2.1Z" fill="#68A063" />
-        <path d="M10.4 9.1h3.2v5.8h-3.2z" fill="#fff" />
-      </svg>
+      <img src="/assets/nodejs.png" alt="node.js" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "Next.js",
     accent: "#ffffff",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <rect x="3" y="3" width="18" height="18" rx="4" fill="#111" />
-        <path d="M15.7 7.2 10 16.4h3.2l5.2-9.2h-2.7Z" fill="#fff" />
-        <path d="M9.2 7.2h2.3v9.2H9.2z" fill="#fff" />
-      </svg>
+      <img src="/assets/nextjs.png" alt="nextjs" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "Swift",
     accent: "#f05138",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <path d="M19 14.7c-1.1 1.8-2.4 3.5-4.4 4.7-1.4.8-2.9 1.3-4.5 1.3-1.4 0-2.7-.3-3.9-.9-1.2-.6-2.2-1.5-3-2.5 1.4-.7 2.8-1.1 4.1-1.4.8-.2 1.6-.4 2.4-.6-.8-1.1-1.4-2.2-1.6-3.5-1.1.1-2.2.4-3.1.8-1 .4-1.9.9-2.7 1.7C3.3 12.5 4.2 9.2 6.8 7c1.2-1.1 2.6-1.8 4.2-2.1 1.4-.3 2.8-.3 4.2-.1 1.4.2 2.7.6 3.9 1.2-1.1 1.4-1.8 3-2.1 4.6.9-.2 1.7-.3 2.6-.2 1.2.1 2.3.5 3.3 1.1-1.1 1.4-2.2 2.7-3.4 4.2Z" fill="#F05138" />
-      </svg>
+      <img src="/assets/swift.png" alt="swift" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "React Native",
     accent: "#61dafb",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <rect x="5" y="3" width="14" height="18" rx="3" fill="#111" />
-        <path d="M8.5 6.8h7" stroke="#61DAFB" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M9 17.2h6" stroke="#61DAFB" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="12" cy="13" r="2" fill="#61DAFB" />
-      </svg>
+      <img src="/assets/react.png" alt="react-native" className="h-7 w-7 object-contain" />
     ),
   },
   {
     name: "Dart",
     accent: "#00c4b3",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <path d="M8.6 3.4 4.2 7.8l3.4 3.4 4.2-4.2-3.2-3.6Z" fill="#00C4B3" />
-        <path d="M7.8 11.2 4.2 14.8 8 18.6l4.2-4.2-4.4-3.2Z" fill="#0175C2" />
-        <path d="M12 16.2 8.6 19.6h10.8l-3.4-3.4H12Z" fill="#30B6F6" />
-      </svg>
+      <img
+        src="/assets/dart.png"
+        alt="dart.js"
+        className="h-7 w-7 object-contain"
+      />
     ),
   },
   {
     name: "Flutter",
     accent: "#02569b",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
-        <path d="M13.3 3.2 4.4 12.1l2.8 2.8 8.3-8.3h3.2L13.3 3.2Z" fill="#02569B" />
-        <path d="m9.3 12.2 4.1 4.1-4.1 4.1h3.4l4.1-4.1-4.1-4.1H9.3Z" fill="#39CEFD" />
-        <path d="m13.5 16.3 2.8 2.8H19l-2.8-2.8h-2.7Z" fill="#45D1FD" />
-      </svg>
+      <img src="/assets/flutter.png" alt="flutter" className="h-7 w-7 object-contain" />
     ),
   },
 ];
@@ -310,6 +274,7 @@ function AnimatedNumber({ value, suffix }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [display, setDisplay] = useState(0);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     if (!inView) return;
@@ -318,16 +283,21 @@ function AnimatedNumber({ value, suffix }) {
       duration: 2.2,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => setDisplay(Math.round(v)),
+      onComplete: () => setDone(true),
     });
 
     return ctrl.stop;
   }, [inView, value]);
 
   return (
-    <span ref={ref}>
+    <motion.span
+      ref={ref}
+      animate={done ? { scale: [1, 1.08, 1] } : {}}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+    >
       {display}
       {suffix}
-    </span>
+    </motion.span>
   );
 }
 
@@ -383,6 +353,91 @@ function MagneticCard({ children, className = "", intensity = 12 }) {
 }
 
 /* ─────────────────────────────────────────
+   CURSOR SPOTLIGHT (Hero)
+───────────────────────────────────────── */
+
+function CursorSpotlight({ containerRef }) {
+  const mouseX = useMotionValue(-500);
+  const mouseY = useMotionValue(-500);
+  const [visible, setVisible] = useState(false);
+
+  const smoothX = useSpring(mouseX, { stiffness: 200, damping: 40 });
+  const smoothY = useSpring(mouseY, { stiffness: 200, damping: 40 });
+
+  useEffect(() => {
+    const el = containerRef?.current;
+    if (!el) return;
+
+    const handleMove = (e) => {
+      const rect = el.getBoundingClientRect();
+      mouseX.set(e.clientX - rect.left);
+      mouseY.set(e.clientY - rect.top);
+      setVisible(true);
+    };
+
+    const handleLeave = () => setVisible(false);
+
+    el.addEventListener("mousemove", handleMove);
+    el.addEventListener("mouseleave", handleLeave);
+
+    return () => {
+      el.removeEventListener("mousemove", handleMove);
+      el.removeEventListener("mouseleave", handleLeave);
+    };
+  }, [containerRef, mouseX, mouseY]);
+
+  return (
+    <motion.div
+      className="cursor-spotlight"
+      style={{ left: smoothX, top: smoothY }}
+      animate={{ opacity: visible ? 1 : 0 }}
+      transition={{ duration: 0.3 }}
+    />
+  );
+}
+
+/* ─────────────────────────────────────────
+   SERVICE CARD GLOW TRACKER
+───────────────────────────────────────── */
+
+function CardGlowTracker({ accentColor }) {
+  const ref = useRef(null);
+  const glowX = useMotionValue(0);
+  const glowY = useMotionValue(0);
+
+  const handleMouseMove = useCallback(
+    (e) => {
+      const el = ref.current?.parentElement;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      glowX.set(e.clientX - rect.left);
+      glowY.set(e.clientY - rect.top);
+    },
+    [glowX, glowY]
+  );
+
+  useEffect(() => {
+    const parent = ref.current?.parentElement;
+    if (!parent) return;
+
+    parent.addEventListener("mousemove", handleMouseMove);
+    return () => parent.removeEventListener("mousemove", handleMouseMove);
+  }, [handleMouseMove]);
+
+  return (
+    <motion.div
+      ref={ref}
+      className="card-cursor-glow"
+      style={{
+        left: glowX,
+        top: glowY,
+        "--glow-color": `${accentColor}18`,
+      }}
+    />
+  );
+}
+
+/* ─────────────────────────────────────────
    NOISE GRAIN
 ───────────────────────────────────────── */
 
@@ -406,9 +461,8 @@ function SectionLabel({ label, center = false }) {
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className={`mb-6 flex items-center gap-3 ${
-        center ? "justify-center" : ""
-      }`}
+      className={`mb-6 flex items-center gap-3 ${center ? "justify-center" : ""
+        }`}
     >
       <span className="h-px w-8 bg-red-500/60" />
       <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-red-400/80">
@@ -505,6 +559,71 @@ function FloatingParticles() {
 }
 
 /* ─────────────────────────────────────────
+   ANIMATED PROCESS CONNECTOR (SVG path draw)
+───────────────────────────────────────── */
+
+function ProcessConnector() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <div ref={ref} className="absolute left-[60%] top-7 hidden h-[2px] w-[calc(100%-20%)] md:block">
+      <svg width="100%" height="2" className="overflow-visible">
+        <motion.line
+          x1="0"
+          y1="1"
+          x2="100%"
+          y2="1"
+          stroke="rgba(220, 38, 38, 0.2)"
+          strokeWidth="2"
+          strokeDasharray="6 4"
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={inView ? { pathLength: 1, opacity: 1 } : {}}
+          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+        />
+      </svg>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────
+   STAT PROGRESS RING
+───────────────────────────────────────── */
+
+function StatProgressRing({ progress = 0.75 }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-50px" });
+  const circumference = 2 * Math.PI * 30;
+
+  return (
+    <svg ref={ref} className="absolute inset-0 h-full w-full" viewBox="0 0 64 64">
+      <circle
+        cx="32"
+        cy="32"
+        r="30"
+        fill="none"
+        stroke="rgba(220, 38, 38, 0.06)"
+        strokeWidth="2"
+      />
+      <motion.circle
+        cx="32"
+        cy="32"
+        r="30"
+        fill="none"
+        stroke="rgba(220, 38, 38, 0.2)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeDasharray={circumference}
+        initial={{ strokeDashoffset: circumference }}
+        animate={inView ? { strokeDashoffset: circumference * (1 - progress) } : {}}
+        transition={{ duration: 2, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+        style={{ transform: "rotate(-90deg)", transformOrigin: "center" }}
+      />
+    </svg>
+  );
+}
+
+/* ─────────────────────────────────────────
    PAGE
 ───────────────────────────────────────── */
 
@@ -514,6 +633,16 @@ export default function HomePage() {
 
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll();
+
+  // Hero parallax
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const heroY = useTransform(heroScrollProgress, [0, 1], [0, -150]);
+  const heroOpacity = useTransform(heroScrollProgress, [0, 0.6], [1, 0]);
+  const heroScale = useTransform(heroScrollProgress, [0, 0.6], [1, 0.92]);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -531,61 +660,30 @@ export default function HomePage() {
     return () => lenis.destroy();
   }, []);
 
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.utils.toArray(".portfolio-card").forEach((card, i) => {
-      gsap.fromTo(
-        card,
-        {
-          opacity: 0,
-          y: 80,
-          clipPath: "inset(0 0 100% 0)",
-        },
-        {
-          opacity: 1,
-          y: 0,
-          clipPath: "inset(0 0 0% 0)",
-          duration: 1.1,
-          ease: "expo.out",
-          delay: i * 0.1,
-          scrollTrigger: {
-            trigger: card,
-            start: "top 88%",
-          },
-        }
-      );
-    });
-
-    gsap.utils.toArray(".process-line").forEach((line) => {
-      gsap.fromTo(
-        line,
-        {
-          scaleY: 0,
-          transformOrigin: "top center",
-        },
-        {
-          scaleY: 1,
-          duration: 1.2,
-          ease: "power3.inOut",
-          scrollTrigger: {
-            trigger: line,
-            start: "top 80%",
-          },
-        }
-      );
-    });
-
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-  }, []);
-
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,
     damping: 30,
   });
 
+  // Page entrance stagger
+  const pageVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        duration: 0.3,
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
   return (
-    <div className="overflow-hidden bg-[#060606] text-white selection:bg-red-600/30 selection:text-red-200">
+    <motion.div
+      initial="hidden"
+      animate="show"
+      variants={pageVariants}
+      className="overflow-hidden bg-[#060606] text-white selection:bg-red-600/30 selection:text-red-200"
+    >
       <Grain />
 
       <motion.div
@@ -636,9 +734,60 @@ export default function HomePage() {
           <div className="aurora-orb absolute right-1/4 top-1/4 h-[300px] w-[300px] rounded-full bg-purple-900/[0.04] blur-[100px]" />
         </div>
 
+        {/* Orbit rings */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="orbit-ring">
+            <span className="orbit-dot" />
+          </div>
+          <div className="orbit-ring-2">
+            <span className="orbit-dot" />
+          </div>
+        </div>
+
+        {/* Cursor spotlight */}
+        <CursorSpotlight containerRef={heroRef} />
+
         <FloatingParticles />
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <motion.div
+          className="relative z-10 mx-auto w-full max-w-6xl"
+          style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}
+        >
+          {/* Floating Badges */}
+          <motion.div
+            initial={{ opacity: 0, x: -50, y: 50 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            transition={{ delay: 1, duration: 1, ease: "easeOut" }}
+            className="absolute -left-12 top-[30%] hidden lg:block"
+          >
+            <div className="float-slow flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 pr-6 shadow-[0_0_30px_rgba(0,0,0,0.3)] backdrop-blur-md">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-500/20 text-red-400">
+                <TrendingUp size={20} />
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-white/40">Growth Rate</p>
+                <p className="text-sm font-bold text-white">+145% YoY</p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 50, y: -50 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            transition={{ delay: 1.2, duration: 1, ease: "easeOut" }}
+            className="absolute -right-12 top-[25%] hidden lg:block"
+          >
+            <div className="float-medium flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 pr-6 shadow-[0_0_30px_rgba(0,0,0,0.3)] backdrop-blur-md">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                <ShieldCheck size={20} />
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-white/40">Reliability</p>
+                <p className="text-sm font-bold text-white">99.9% Uptime</p>
+              </div>
+            </div>
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -648,10 +797,19 @@ export default function HomePage() {
             }}
             className="mb-10 flex justify-center"
           >
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-red-500/20 bg-red-500/[0.06] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-red-300 backdrop-blur-xl">
-              <Sparkles size={11} className="text-red-400" />
+            <motion.div
+              className="group relative inline-flex items-center gap-2.5 rounded-full border border-red-500/30 bg-red-500/10 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-red-300 backdrop-blur-xl"
+              whileHover={{ scale: 1.05, borderColor: "rgba(220, 38, 38, 0.6)", backgroundColor: "rgba(220, 38, 38, 0.15)" }}
+              transition={{ duration: 0.3 }}
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500"></span>
+              </span>
               Premium Digital Agency
-            </span>
+              
+              <div className="absolute inset-0 -z-10 rounded-full bg-red-500/20 blur-md transition-all duration-500 group-hover:bg-red-500/40 group-hover:blur-xl"></div>
+            </motion.div>
           </motion.div>
 
           <div className="overflow-visible text-center">
@@ -685,7 +843,7 @@ export default function HomePage() {
                         },
                       },
                     }}
-                    className={`inline-block pb-1 text-[clamp(3rem,9vw,7.5rem)] font-black tracking-[-0.045em] ${
+                    className={`inline-block pb-1 text-[clamp(3rem,9vw,7.5rem)] font-black tracking-[-0.045em] drop-shadow-2xl ${
                       i === 2
                         ? "animated-gradient-text"
                         : i === 3
@@ -701,14 +859,14 @@ export default function HomePage() {
           </div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{
               delay: 0.55,
               duration: 0.7,
               ease: "easeOut",
             }}
-            className="mx-auto mt-10 max-w-[560px] text-center text-[15px] leading-relaxed text-white/35"
+            className="mx-auto mt-10 max-w-[600px] text-center text-[16px] leading-relaxed text-white/50"
           >
             Cinematic websites, powerful branding, and scalable growth strategies
             engineered for businesses ready to dominate their market.
@@ -721,28 +879,32 @@ export default function HomePage() {
               delay: 0.72,
               duration: 0.6,
             }}
-            className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
+            className="mt-12 flex flex-col items-center justify-center gap-5 sm:flex-row"
           >
-            <button
+            <motion.button
               onClick={() => setOpenModal(true)}
-              className="group relative flex items-center gap-2.5 overflow-hidden rounded-full bg-red-600 px-9 py-[15px] text-[13px] font-semibold tracking-wide shadow-[0_0_0_0_rgba(220,38,38,0.4)] transition-all duration-500 hover:scale-[1.04] hover:shadow-[0_0_60px_rgba(220,38,38,0.45)]"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
+              className="group relative flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-10 py-4 text-[14px] font-bold tracking-wide shadow-[0_0_40px_rgba(220,38,38,0.4)] transition-all duration-300 hover:shadow-[0_0_60px_rgba(220,38,38,0.6)] hover:ring-2 hover:ring-red-500/50 hover:ring-offset-2 hover:ring-offset-black"
             >
-              <span className="relative z-10">Start Your Project</span>
+              <span className="relative z-10 text-white drop-shadow-md">Start Your Project</span>
 
               <ArrowRight
-                size={15}
-                className="relative z-10 transition-transform duration-300 group-hover:translate-x-1.5"
+                size={16}
+                className="relative z-10 text-white transition-transform duration-300 group-hover:translate-x-1.5"
               />
 
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            </button>
+              <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+            </motion.button>
 
-            <a
+            <motion.a
               href="#work"
-              className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-9 py-[15px] text-[13px] font-semibold tracking-wide backdrop-blur-xl transition-all duration-300 hover:border-red-500/25 hover:bg-white/[0.05]"
+              whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.05)" }}
+              whileTap={{ scale: 0.97 }}
+              className="group flex items-center gap-3 rounded-full border border-white/[0.12] bg-white/[0.02] px-10 py-4 text-[14px] font-bold tracking-wide text-white shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-white/[0.2] hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]"
             >
-              View Our Work
-            </a>
+              <span className="drop-shadow-md">View Our Work</span>
+            </motion.a>
           </motion.div>
 
           {/* Trusted by - Marquee */}
@@ -753,17 +915,21 @@ export default function HomePage() {
               delay: 1.1,
               duration: 1,
             }}
-            className="mt-24 flex flex-col items-center gap-8"
+            className="mt-24 flex flex-col items-center gap-6"
           >
-            <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-white/20">
-              Trusted by innovative brands
-            </p>
+            <div className="flex items-center gap-3">
+              <span className="h-px w-6 bg-gradient-to-r from-transparent to-white/20"></span>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-white/40 drop-shadow-md">
+                Trusted by innovative brands
+              </p>
+              <span className="h-px w-6 bg-gradient-to-l from-transparent to-white/20"></span>
+            </div>
 
-            <div className="relative w-full max-w-3xl overflow-hidden">
-              <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-[#060606] to-transparent" />
-              <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-[#060606] to-transparent" />
+            <div className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/[0.02] bg-white/[0.01] py-4 backdrop-blur-sm">
+              <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-28 bg-gradient-to-r from-[#060606] to-transparent" />
+              <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-28 bg-gradient-to-l from-[#060606] to-transparent" />
 
-              <div className="marquee-track flex w-max items-center gap-14">
+              <div className="marquee-track flex w-max items-center gap-16 px-8">
                 {[
                   "/assets/client1.png",
                   "/assets/client2.png",
@@ -778,22 +944,40 @@ export default function HomePage() {
                 ].map((logo, i) => (
                   <div
                     key={i}
-                    className="flex h-20 w-36 flex-shrink-0 items-center justify-center"
+                    className="flex h-16 w-32 flex-shrink-0 items-center justify-center"
                   >
                     <img
                       src={logo}
                       alt="Client logo"
-                      className="max-h-16 w-auto object-contain opacity-30 grayscale transition-all duration-500 hover:opacity-80 hover:grayscale-0"
+                      className="max-h-12 w-auto object-contain opacity-40 grayscale transition-all duration-500 hover:scale-110 hover:opacity-100 hover:grayscale-0 hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]"
                     />
                   </div>
                 ))}
               </div>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
+
+        {/* Scroll down indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 0.8 }}
+          className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
+        >
+          <motion.a
+            href="#services"
+            className="flex flex-col items-center gap-2 text-white/20 transition-colors duration-300 hover:text-white/40"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <span className="text-[10px] font-medium uppercase tracking-[0.3em]">Scroll</span>
+            <ChevronDown size={16} />
+          </motion.a>
+        </motion.div>
       </section>
 
-    
+
       {/* ════════════════════ SERVICES ════════════════════ */}
       <section id="services" className="relative px-6 py-32 md:py-44">
         {/* Background accent */}
@@ -813,8 +997,8 @@ export default function HomePage() {
             />
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true }}
               transition={{
                 delay: 0.25,
@@ -841,10 +1025,12 @@ export default function HomePage() {
                     initial={{
                       opacity: 0,
                       y: 50,
+                      filter: "blur(10px)",
                     }}
                     whileInView={{
                       opacity: 1,
                       y: 0,
+                      filter: "blur(0px)",
                     }}
                     viewport={{
                       once: true,
@@ -861,6 +1047,9 @@ export default function HomePage() {
                       "--card-accent": service.accent,
                     }}
                   >
+                    {/* Cursor-tracking glow */}
+                    <CardGlowTracker accentColor={service.accent} />
+
                     {/* Background glow on hover */}
                     <div
                       className="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
@@ -881,13 +1070,15 @@ export default function HomePage() {
                     </span>
 
                     {/* Icon */}
-                    <div
+                    <motion.div
                       className="relative mb-8 flex h-14 w-14 items-center justify-center rounded-2xl border transition-all duration-500 group-hover:scale-110"
                       style={{
                         borderColor: `${service.accent}25`,
                         background: `${service.accent}10`,
                         color: service.accent,
                       }}
+                      whileHover={{ rotate: [0, -5, 5, 0] }}
+                      transition={{ duration: 0.5 }}
                     >
                       <Icon size={24} strokeWidth={1.5} />
 
@@ -898,7 +1089,7 @@ export default function HomePage() {
                           boxShadow: `0 0 30px ${service.accent}30`,
                         }}
                       />
-                    </div>
+                    </motion.div>
 
                     <h3 className="relative text-xl font-bold tracking-tight">
                       {service.title}
@@ -922,9 +1113,15 @@ export default function HomePage() {
         </div>
       </section>
 
-        {/* ════════════════════ TECHNOLOGIES ════════════════════ */}
+      {/* ════════════════════ TECHNOLOGIES ════════════════════ */}
       <section className="relative px-6 pb-20 pt-4 md:pb-28">
-        <div className="mx-auto max-w-7xl rounded-[32px] border border-white/[0.06] bg-white/[0.025] p-6 shadow-[0_0_60px_rgba(220,38,38,0.04)] backdrop-blur-sm md:p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-7xl rounded-[32px] border border-white/[0.06] bg-white/[0.025] p-6 shadow-[0_0_60px_rgba(220,38,38,0.04)] backdrop-blur-sm md:p-8"
+        >
           <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <SectionLabel label="Technologies" />
@@ -935,9 +1132,15 @@ export default function HomePage() {
               />
             </div>
 
-            <p className="max-w-md text-[13.5px] leading-relaxed text-white/35">
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="max-w-md text-[13.5px] leading-relaxed text-white/35"
+            >
               From responsive frontends to scalable backends and mobile apps, we build with the tools that keep products fast, elegant, and future-ready.
-            </p>
+            </motion.p>
           </div>
 
           <div className="relative overflow-hidden rounded-[24px] border border-white/[0.06] bg-black/20 px-4 py-5">
@@ -959,7 +1162,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
 
@@ -975,6 +1178,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, i) => {
             const Icon = stat.icon;
+            const progressValues = [0.92, 0.98, 0.75, 1];
 
             return (
               <motion.div
@@ -982,26 +1186,35 @@ export default function HomePage() {
                 initial={{
                   opacity: 0,
                   y: 30,
+                  scale: 0.95,
                 }}
                 whileInView={{
                   opacity: 1,
                   y: 0,
+                  scale: 1,
                 }}
                 viewport={{
                   once: true,
                 }}
                 transition={{
-                  delay: i * 0.08,
+                  delay: i * 0.1,
                   duration: 0.65,
                   ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{
+                  y: -4,
+                  transition: { duration: 0.3 },
                 }}
                 className="stat-card group relative overflow-hidden rounded-[24px] border border-white/[0.05] bg-white/[0.02] p-8 text-center transition-all duration-500 hover:border-red-500/15 hover:bg-white/[0.04]"
               >
                 {/* Shine effect */}
                 <div className="card-shine pointer-events-none absolute -left-full top-0 h-full w-1/2 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent" />
 
-                <div className="mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-400 transition-all duration-500 group-hover:bg-red-500/15 group-hover:shadow-[0_0_20px_rgba(220,38,38,0.2)]">
+                <div className="relative mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-400 transition-all duration-500 group-hover:bg-red-500/15 group-hover:shadow-[0_0_20px_rgba(220,38,38,0.2)]">
                   <Icon size={18} strokeWidth={1.5} />
+
+                  {/* Progress ring */}
+                  <StatProgressRing progress={progressValues[i]} />
                 </div>
 
                 <h3 className="bg-gradient-to-br from-white to-white/70 bg-clip-text text-[clamp(2.5rem,5vw,3.5rem)] font-black tracking-tight text-transparent">
@@ -1054,18 +1267,37 @@ export default function HomePage() {
 
           <div className="grid gap-5 md:grid-cols-3">
             {portfolio.map((project, i) => (
-              <a
+              <motion.a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 key={project.title}
-                className="portfolio-card group relative block overflow-hidden rounded-[28px] border border-white/[0.05]"
-                style={{
+                initial={{
                   opacity: 0,
+                  y: 60,
+                  scale: 0.95,
+                  rotateX: 5,
                 }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  rotateX: 0,
+                }}
+                viewport={{ once: true }}
+                transition={{
+                  delay: i * 0.12,
+                  duration: 0.8,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{
+                  y: -6,
+                  transition: { duration: 0.3 },
+                }}
+                className="portfolio-card group relative block overflow-hidden rounded-[28px] border border-white/[0.05]"
               >
                 <div className="relative h-[280px] overflow-hidden bg-[#0d0d0d]">
-                  <div
+                  <motion.div
                     className="absolute inset-0 opacity-30 transition-opacity duration-700 group-hover:opacity-60"
                     style={{
                       background: `radial-gradient(ellipse at 50% 100%, ${project.accent}30, transparent 70%)`,
@@ -1112,15 +1344,17 @@ export default function HomePage() {
                   </div>
 
                   <div className="absolute inset-0 flex items-center justify-center bg-black/70 opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100">
-                    <div
-                      className="flex items-center gap-2.5 rounded-full px-7 py-3 text-[13px] font-semibold shadow-lg transition-transform duration-300 group-hover:scale-105"
+                    <motion.div
+                      className="flex items-center gap-2.5 rounded-full px-7 py-3 text-[13px] font-semibold shadow-lg"
                       style={{
                         background: project.accent,
                         boxShadow: `0 0 40px ${project.accent}60`,
                       }}
+                      whileHover={{ scale: 1.08 }}
+                      transition={{ duration: 0.2 }}
                     >
                       View Project <ExternalLink size={13} />
-                    </div>
+                    </motion.div>
                   </div>
                 </div>
 
@@ -1133,11 +1367,14 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] text-white/30 transition-all duration-300 group-hover:border-white/20 group-hover:text-white/70">
+                  <motion.div
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] text-white/30 transition-all duration-300 group-hover:border-white/20 group-hover:text-white/70"
+                    whileHover={{ rotate: -45, scale: 1.1 }}
+                  >
                     <ArrowRight size={14} />
-                  </div>
+                  </motion.div>
                 </div>
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>
@@ -1179,26 +1416,32 @@ export default function HomePage() {
                     once: true,
                   }}
                   transition={{
-                    delay: i * 0.12,
+                    delay: i * 0.15,
                     duration: 0.65,
-                    ease: [0.22, 1, 0.36, 1],
+                    type: "spring",
+                    stiffness: 100,
+                    damping: 15,
                   }}
                   className="group relative text-center"
                 >
-                  {/* Connector line */}
+                  {/* Animated connector line */}
                   {i < process.length - 1 && (
-                    <div className="absolute left-[60%] top-7 hidden h-px w-[calc(100%-20%)] bg-gradient-to-r from-red-500/20 to-transparent md:block" />
+                    <ProcessConnector />
                   )}
 
                   {/* Step circle */}
-                  <div className="relative mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/[0.08] text-red-400 transition-all duration-500 group-hover:border-red-500/40 group-hover:bg-red-500/[0.15] group-hover:shadow-[0_0_30px_rgba(220,38,38,0.25)]">
+                  <motion.div
+                    className="relative mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/[0.08] text-red-400 transition-all duration-500 group-hover:border-red-500/40 group-hover:bg-red-500/[0.15] group-hover:shadow-[0_0_30px_rgba(220,38,38,0.25)]"
+                    whileHover={{ scale: 1.15, rotate: [0, -8, 8, 0] }}
+                    transition={{ duration: 0.5 }}
+                  >
                     <StepIcon size={22} strokeWidth={1.5} />
 
                     {/* Step number badge */}
                     <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[9px] font-bold">
                       {i + 1}
                     </span>
-                  </div>
+                  </motion.div>
 
                   <span className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.3em] text-red-500/50">
                     Step {item.step}
@@ -1232,146 +1475,115 @@ export default function HomePage() {
 
           <div className="grid gap-5 md:grid-cols-3">
             {testimonials.map((t, i) => (
-              <motion.div
+              <MagneticCard
                 key={t.name}
-                initial={{
-                  opacity: 0,
-                  y: 30,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  delay: i * 0.12,
-                  duration: 0.65,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative overflow-hidden rounded-[28px] border border-white/[0.055] bg-white/[0.02] p-8 transition-all duration-500 hover:border-red-500/15 hover:bg-white/[0.035]"
+                intensity={4}
+                className="[perspective:800px]"
               >
-                {/* Hover glow */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-                  style={{
-                    background: "radial-gradient(ellipse at 50% 0%, rgba(220,38,38,0.06), transparent 70%)",
+                <motion.div
+                  initial={{
+                    opacity: 0,
+                    y: 30,
+                    scale: 0.97,
                   }}
-                />
-
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -right-2 -top-4 select-none text-[9rem] font-black leading-none text-white/[0.025]"
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                  }}
+                  viewport={{
+                    once: true,
+                  }}
+                  transition={{
+                    delay: i * 0.12,
+                    duration: 0.65,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="testimonial-card group relative h-full overflow-hidden rounded-[28px] border border-white/[0.055] bg-white/[0.02] p-8 transition-all duration-500 hover:border-red-500/15 hover:bg-white/[0.035]"
                 >
-                  &ldquo;
-                </span>
+                  {/* Hover glow */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                    style={{
+                      background: "radial-gradient(ellipse at 50% 0%, rgba(220,38,38,0.06), transparent 70%)",
+                    }}
+                  />
 
-                <div className="mb-6 flex gap-1">
-                  {Array.from({
-                    length: t.rating,
-                  }).map((_, j) => (
-                    <Star
-                      key={j}
-                      size={13}
-                      className="fill-red-500/70 text-red-500/70"
-                    />
-                  ))}
-                </div>
+                  <motion.span
+                    aria-hidden
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + i * 0.1, duration: 0.6, type: "spring" }}
+                    className="pointer-events-none absolute -right-2 -top-4 select-none text-[9rem] font-black leading-none text-white/[0.025]"
+                  >
+                    &ldquo;
+                  </motion.span>
 
-                <p className="relative text-[14px] leading-[1.8] text-white/50">
-                  &ldquo;{t.text}&rdquo;
-                </p>
-
-                <div className="mt-8 flex items-center gap-3.5">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-red-600/30 to-red-900/20 text-[13px] font-bold text-red-300 ring-1 ring-red-500/15">
-                    {t.initial}
+                  <div className="mb-6 flex gap-1">
+                    {Array.from({
+                      length: t.rating,
+                    }).map((_, j) => (
+                      <motion.div
+                        key={j}
+                        initial={{ opacity: 0, scale: 0 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          delay: 0.4 + i * 0.1 + j * 0.05,
+                          duration: 0.3,
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 15,
+                        }}
+                      >
+                        <Star
+                          size={13}
+                          className="fill-red-500/70 text-red-500/70"
+                        />
+                      </motion.div>
+                    ))}
                   </div>
 
-                  <div>
-                    <h4 className="text-[13px] font-semibold">{t.name}</h4>
-                    <p className="text-[11px] text-white/30">{t.role}</p>
-                  </div>
-                </div>
+                  <p className="relative text-[14px] leading-[1.8] text-white/50">
+                    &ldquo;{t.text}&rdquo;
+                  </p>
 
-                <div className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-red-600/40 to-transparent transition-all duration-700 group-hover:w-full" />
-              </motion.div>
+                  <div className="mt-8 flex items-center gap-3.5">
+                    <motion.div
+                      className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-red-600/30 to-red-900/20 text-[13px] font-bold text-red-300 ring-1 ring-red-500/15"
+                      whileHover={{ scale: 1.1 }}
+                    >
+                      {t.initial}
+                    </motion.div>
+
+                    <div>
+                      <h4 className="text-[13px] font-semibold">{t.name}</h4>
+                      <p className="text-[11px] text-white/30">{t.role}</p>
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-red-600/40 to-transparent transition-all duration-700 group-hover:w-full" />
+                </motion.div>
+              </MagneticCard>
             ))}
           </div>
         </div>
       </section>
-
-      {/* ════════════════════ NEWSLETTER ════════════════════ */}
-      {/* <section className="px-6 py-20">
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.7,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="relative mx-auto max-w-3xl overflow-hidden rounded-[32px] border border-white/[0.06] bg-white/[0.02] p-12 text-center backdrop-blur-sm md:p-16"
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-[32px]"
-            style={{
-              background:
-                "radial-gradient(ellipse at 50% 100%, rgba(220,38,38,0.08), transparent 70%)",
-            }}
-          />
-
-          <FloatingParticles />
-
-          <div className="relative z-10">
-            <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-red-500/15 bg-red-500/8 text-red-400">
-              <Mail size={22} strokeWidth={1.5} />
-            </div>
-
-            <h2 className="text-3xl font-black tracking-tight md:text-4xl">
-              Stay In The Loop
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-sm text-[13.5px] leading-relaxed text-white/30">
-              Digital insights, branding strategies, and growth ideas — straight
-              to your inbox. No spam.
-            </p>
-
-            <div className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="h-12 flex-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-5 text-[13px] text-white placeholder-white/25 outline-none transition-all duration-300 focus:border-red-500/30 focus:bg-white/[0.05] focus:shadow-[0_0_20px_rgba(220,38,38,0.1)]"
-              />
-
-              <button className="group h-12 rounded-full bg-red-600 px-7 text-[13px] font-semibold transition-all duration-300 hover:bg-red-500 hover:shadow-[0_0_30px_rgba(220,38,38,0.35)]">
-                Subscribe
-              </button>
-            </div>
-          </div>
-        </motion.div>
-      </section> */}
 
       {/* ════════════════════ CTA ════════════════════ */}
       <section id="contact" className="px-6 pb-32 pt-10">
         <motion.div
           initial={{
             opacity: 0,
-            scale: 0.97,
+            scale: 0.95,
+            y: 30,
           }}
           whileInView={{
             opacity: 1,
             scale: 1,
+            y: 0,
           }}
           viewport={{
             once: true,
@@ -1386,6 +1598,9 @@ export default function HomePage() {
               "linear-gradient(135deg, rgba(127,0,0,0.08) 0%, rgba(6,6,6,1) 50%, rgba(100,0,0,0.06) 100%)",
           }}
         >
+          {/* Pulsing glow ring */}
+          <div aria-hidden className="cta-pulse-glow" />
+
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-50 dot-grid"
@@ -1405,38 +1620,70 @@ export default function HomePage() {
           <div className="relative z-10">
             <SectionLabel label="Let's Work Together" center />
 
-            <h2 className="text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[1.0] tracking-[-0.045em]">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.7 }}
+              className="text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[1.0] tracking-[-0.045em]"
+            >
               Ready To Build
               <br />
 
-              <span className="animated-gradient-text">
+              <span className="text-shimmer-enhanced">
                 Something Exceptional?
               </span>
-            </h2>
+            </motion.h2>
 
-            <p className="mx-auto mt-8 max-w-md text-[14px] leading-relaxed text-white/30">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="mx-auto mt-8 max-w-md text-[14px] leading-relaxed text-white/30"
+            >
               Let&apos;s create a premium digital experience that elevates your brand
               and drives measurable growth.
-            </p>
+            </motion.p>
 
             {/* Feature pills */}
-            <div className="mx-auto mt-8 flex max-w-lg flex-wrap items-center justify-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.6 }}
+              className="mx-auto mt-8 flex max-w-lg flex-wrap items-center justify-center gap-3"
+            >
               {["Free Consultation", "Fast Turnaround", "Premium Quality"].map(
-                (item) => (
-                  <span
+                (item, i) => (
+                  <motion.span
                     key={item}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.03] px-4 py-1.5 text-[11px] font-medium text-white/40"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.6 + i * 0.08, duration: 0.4 }}
+                    whileHover={{ scale: 1.05, borderColor: "rgba(220, 38, 38, 0.2)" }}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.03] px-4 py-1.5 text-[11px] font-medium text-white/40 transition-all duration-300"
                   >
                     <CheckCircle2 size={11} className="text-red-400/60" />
                     {item}
-                  </span>
+                  </motion.span>
                 )
               )}
-            </div>
+            </motion.div>
 
-            <button
+            <motion.button
               onClick={() => setOpenModal(true)}
-              className="group mt-12 inline-flex items-center gap-3 rounded-full bg-red-600 px-11 py-[17px] text-[13px] font-semibold tracking-wide shadow-[0_0_0_0_rgba(220,38,38,0.3)] transition-all duration-500 hover:scale-[1.05] hover:shadow-[0_0_70px_rgba(220,38,38,0.4)]"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.7, duration: 0.5 }}
+              whileHover={{
+                scale: 1.06,
+                boxShadow: "0 0 80px rgba(220,38,38,0.45)",
+              }}
+              whileTap={{ scale: 0.97 }}
+              className="group mt-12 inline-flex items-center gap-3 rounded-full bg-red-600 px-11 py-[17px] text-[13px] font-semibold tracking-wide shadow-[0_0_0_0_rgba(220,38,38,0.3)] transition-all duration-500"
             >
               Start Your Project
 
@@ -1444,12 +1691,12 @@ export default function HomePage() {
                 size={15}
                 className="transition-transform duration-300 group-hover:translate-x-1.5"
               />
-            </button>
+            </motion.button>
           </div>
         </motion.div>
       </section>
 
       <ContactModal open={openModal} setOpen={setOpenModal} />
-    </div>
+    </motion.div>
   );
 }
