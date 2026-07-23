@@ -807,7 +807,7 @@ export default function HomePage() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500"></span>
               </span>
               Premium Digital Agency
-              
+
               <div className="absolute inset-0 -z-10 rounded-full bg-red-500/20 blur-md transition-all duration-500 group-hover:bg-red-500/40 group-hover:blur-xl"></div>
             </motion.div>
           </motion.div>
@@ -843,13 +843,12 @@ export default function HomePage() {
                         },
                       },
                     }}
-                    className={`inline-block pb-1 text-[clamp(3rem,9vw,7.5rem)] font-black tracking-[-0.045em] drop-shadow-2xl ${
-                      i === 2
-                        ? "animated-gradient-text"
-                        : i === 3
+                    className={`inline-block pb-1 text-[clamp(3rem,9vw,7.5rem)] font-black tracking-[-0.045em] drop-shadow-2xl ${i === 2
+                      ? "animated-gradient-text"
+                      : i === 3
                         ? "text-white/20"
                         : "text-white"
-                    }`}
+                      }`}
                   >
                     {line}
                   </motion.span>
@@ -911,48 +910,44 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{
-              delay: 1.1,
-              duration: 1,
-            }}
-            className="mt-24 flex flex-col items-center gap-6"
+            transition={{ delay: 1.1, duration: 1 }}
+            className="mt-24 flex flex-col items-center gap-8"
           >
             <div className="flex items-center gap-3">
-              <span className="h-px w-6 bg-gradient-to-r from-transparent to-white/20"></span>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-white/40 drop-shadow-md">
+              <span className="h-px w-8 bg-gradient-to-r from-transparent to-white/25"></span>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-white/50">
                 Trusted by innovative brands
               </p>
-              <span className="h-px w-6 bg-gradient-to-l from-transparent to-white/20"></span>
+              <span className="h-px w-8 bg-gradient-to-l from-transparent to-white/25"></span>
             </div>
 
-            <div className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/[0.02] bg-white/[0.01] py-4 backdrop-blur-sm">
-              <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-28 bg-gradient-to-r from-[#060606] to-transparent" />
-              <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-28 bg-gradient-to-l from-[#060606] to-transparent" />
+            <div className="group relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] py-8 backdrop-blur-sm">
+              {/* Edge fades — narrower so they don't eat into the logos */}
+              <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-16 bg-gradient-to-r from-[#060606] to-transparent" />
+              <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-gradient-to-l from-[#060606] to-transparent" />
 
-              <div className="marquee-track flex w-max items-center gap-16 px-8">
-                {[
-                  "/assets/client1.png",
-                  "/assets/client2.png",
-                  "/assets/client3.png",
-                  "/assets/client4.png",
-                  "/assets/client5.png",
-                  "/assets/client1.png",
-                  "/assets/client2.png",
-                  "/assets/client3.png",
-                  "/assets/client4.png",
-                  "/assets/client5.png",
-                ].map((logo, i) => (
-                  <div
-                    key={i}
-                    className="flex h-16 w-32 flex-shrink-0 items-center justify-center"
-                  >
-                    <img
-                      src={logo}
-                      alt="Client logo"
-                      className="max-h-12 w-auto object-contain opacity-40 grayscale transition-all duration-500 hover:scale-110 hover:opacity-100 hover:grayscale-0 hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]"
-                    />
-                  </div>
-                ))}
+              <div className="marquee-track flex w-max items-center gap-20 px-10 group-hover:[animation-play-state:paused]">
+                {[...Array(2)].flatMap((_, dup) =>
+                  [
+                    "/assets/client1.png",
+                    "/assets/client2.png",
+                    "/assets/client3.png",
+                    "/assets/client4.png",
+                    "/assets/client5.png",
+                    "/assets/client6.png",
+                  ].map((logo, i) => (
+                    <div
+                      key={`${dup}-${i}`}
+                      className="flex h-24 w-48 flex-shrink-0 items-center justify-center"
+                    >
+                      <img
+                        src={logo}
+                        alt={`Client logo ${i + 1}`}
+                        className="max-h-20 w-auto max-w-full object-contain opacity-75 brightness-110 transition-all duration-300 hover:scale-105 hover:opacity-100 hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.25)]"
+                      />
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           </motion.div>
