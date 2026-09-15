@@ -132,6 +132,9 @@ export default function Footer() {
             <a href="#services" className="transition-colors duration-200 hover:text-white">
               Services
             </a>
+            <a href="#content" className="transition-colors duration-200 hover:text-white">
+              Content Creation
+            </a>
             <a href="#work" className="transition-colors duration-200 hover:text-white">
               Work
             </a>

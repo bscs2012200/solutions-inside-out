@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState, useCallback } from "react";
 import ContactModal from "@/components/ui/ContactModal";
+import ContentCarousel from "@/components/ui/ContentCarousel";
 
 import {
   ArrowRight,
@@ -25,6 +26,9 @@ import {
   Layers,
   CheckCircle2,
   ChevronDown,
+  Film,
+  Play,
+  Video,
 } from "lucide-react";
 
 import {
@@ -98,6 +102,15 @@ const services = [
     accent: "#3b82f6",
     accentGlow: "rgba(59, 130, 246, 0.15)",
     gradient: "from-blue-500 to-indigo-500",
+  },
+  {
+    icon: Film,
+    title: "Content Creation",
+    text: "Full video production, viral short-form Reels, YouTube channel management, and content strategies for 10+ monetized Facebook pages.",
+    number: "07",
+    accent: "#ef4444",
+    accentGlow: "rgba(239, 68, 68, 0.15)",
+    gradient: "from-red-500 to-rose-600",
   },
 ];
 
@@ -528,18 +541,27 @@ function SplitHeading({ text, className = "", delay = 0 }) {
    FLOATING PARTICLES
 ───────────────────────────────────────── */
 
+const PARTICLES = [
+  { width: 5, height: 5, left: "20%", top: "30%", duration: 5, delay: 0 },
+  { width: 4, height: 6, left: "70%", top: "25%", duration: 7, delay: 0.6 },
+  { width: 6, height: 4, left: "40%", top: "75%", duration: 6, delay: 1.2 },
+  { width: 3, height: 5, left: "85%", top: "60%", duration: 8, delay: 1.8 },
+  { width: 5, height: 3, left: "15%", top: "80%", duration: 4.5, delay: 2.4 },
+  { width: 4, height: 4, left: "55%", top: "15%", duration: 6.5, delay: 3.0 },
+];
+
 function FloatingParticles() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {[...Array(6)].map((_, i) => (
+      {PARTICLES.map((particle, i) => (
         <motion.div
           key={i}
           className="absolute rounded-full bg-red-500/20"
           style={{
-            width: 3 + Math.random() * 4,
-            height: 3 + Math.random() * 4,
-            left: `${10 + Math.random() * 80}%`,
-            top: `${10 + Math.random() * 80}%`,
+            width: particle.width,
+            height: particle.height,
+            left: particle.left,
+            top: particle.top,
           }}
           animate={{
             y: [-20, 20, -20],
@@ -547,10 +569,10 @@ function FloatingParticles() {
             opacity: [0.2, 0.6, 0.2],
           }}
           transition={{
-            duration: 4 + Math.random() * 4,
+            duration: particle.duration,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: i * 0.6,
+            delay: particle.delay,
           }}
         />
       ))}
@@ -1224,6 +1246,145 @@ export default function HomePage() {
               </motion.div>
             );
           })}
+        </div>
+      </section>
+
+      {/* ════════════════════ CONTENT CREATION DIVISION ════════════════════ */}
+      <section id="content" className="relative px-6 py-32 md:py-44">
+        {/* Background ambient lighting */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute left-1/2 top-0 h-px w-[85%] -translate-x-1/2 bg-gradient-to-r from-transparent via-red-500/25 to-transparent" />
+          <div className="aurora-orb absolute left-1/3 top-1/4 h-[450px] w-[450px] rounded-full bg-red-600/[0.06] blur-[140px]" />
+          <div className="aurora-orb-2 absolute right-1/4 bottom-1/4 h-[400px] w-[400px] rounded-full bg-rose-600/[0.05] blur-[140px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl">
+          {/* Section Header */}
+          <div className="mb-20 text-center">
+            <SectionLabel label="New Division" center />
+
+            <SplitHeading
+              text="Content Creation & Media"
+              className="text-center text-[clamp(2.4rem,5vw,4.5rem)] font-black leading-[1.0] tracking-[-0.04em]"
+            />
+
+            <motion.p
+              initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.25, duration: 0.6 }}
+              className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-white/40"
+            >
+              We produce high-impact short-form and long-form video content driving millions of organic views. From strategy & scripting to post-production and page monetization.
+            </motion.p>
+          </div>
+
+          {/* Featured Stats & Highlights Cards */}
+          <div className="mb-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Card 1: YouTube Spotlight */}
+            <motion.a
+              href="https://www.youtube.com/@PersonalFinanceWithHamza"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              whileHover={{ y: -6 }}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-red-500/30 bg-gradient-to-b from-red-950/20 via-black/40 to-black p-8 backdrop-blur-xl"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-600/20 text-red-500 border border-red-500/30">
+                  <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </div>
+                <span className="rounded-full bg-red-500/10 px-3 py-1 text-[11px] font-semibold text-red-400 border border-red-500/20">
+                  Major Work
+                </span>
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white group-hover:text-red-400 transition-colors">
+                  Personal Finance With Hamza
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-white/60">
+                  All videos conceptualized, scripted, filmed, and edited by Solutions Inside Out.
+                </p>
+              </div>
+              <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-red-400">
+                Visit Channel <ExternalLink size={14} />
+              </div>
+            </motion.a>
+
+            {/* Card 2: Monetized FB Pages */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-8 backdrop-blur-xl"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400 border border-blue-500/30">
+                  <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
+                    <path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.7.3-1 1-1z" />
+                  </svg>
+                </div>
+                <span className="rounded-full bg-blue-500/10 px-3 py-1 text-[11px] font-semibold text-blue-400 border border-blue-500/20">
+                  Management
+                </span>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-white">10+ Pages</div>
+                <h3 className="mt-1 text-base font-semibold text-white/80">
+                  Monetized Facebook Pages Managed
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-white/50">
+                  Full page setup, content scheduling, audience growth, monetization strategies, and viral video creation.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card 3: Full Production */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-8 backdrop-blur-xl sm:col-span-2 lg:col-span-1"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-600/20 text-amber-400 border border-amber-500/30">
+                  <Film size={26} />
+                </div>
+                <span className="rounded-full bg-amber-500/10 px-3 py-1 text-[11px] font-semibold text-amber-400 border border-amber-500/20">
+                  End-To-End
+                </span>
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white">
+                  Full Video Production
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-white/50">
+                  High-converting reels, shorts, motion graphics, color grading, sound design, and audience retention optimization.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Video Carousel Showcase */}
+          <div className="mt-12">
+            <div className="mb-8 text-center">
+              <h4 className="text-lg font-bold uppercase tracking-wider text-white/80">
+                Featured Video Showcase
+              </h4>
+              <p className="text-xs text-white/40 mt-1">
+                Explore samples of our video production & reels work
+              </p>
+            </div>
+
+            <ContentCarousel />
+          </div>
         </div>
       </section>
 
