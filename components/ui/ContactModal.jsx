@@ -1,67 +1,41 @@
 "use client";
 
-import { useState } from "react";
-import { X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { X, CheckCircle2, Sparkles, Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const backdropVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1 },
-  exit: { opacity: 0 },
-};
+const budgetRanges = [
+  "$500 - $1,500",
+  "$1,500 - $3,000",
+  "$3,000 - $5,000",
+  "$5,000+",
+];
 
-const modalVariants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.9,
-    y: 30,
-    filter: "blur(10px)",
-  },
-  show: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.06,
-      delayChildren: 0.15,
-    },
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.92,
-    y: 20,
-    filter: "blur(6px)",
-    transition: {
-      duration: 0.3,
-      ease: [0.4, 0, 1, 1],
-    },
-  },
-};
-
-const fieldVariants = {
-  hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-export default function ContactModal({ open, setOpen }) {
+export default function ContactModal({ open, setOpen, prefilledData }) {
   const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    budget: "$1,500 - $3,000",
     message: "",
   });
+
+  useEffect(() => {
+    if (prefilledData && prefilledData.service) {
+      setFormData((prev) => ({
+        ...prev,
+        message: `Hi Solutions Inside Out team,\n\nI'm interested in ${
+          prefilledData.service
+        } (Estimated budget: $${
+          prefilledData.estimate
+            ? prefilledData.estimate.toLocaleString()
+            : "custom"
+        }).\n\nHere are details about my project: `,
+      }));
+    }
+  }, [prefilledData]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -69,29 +43,37 @@ export default function ContactModal({ open, setOpen }) {
     try {
       setLoading(true);
 
+      const combinedMessage = `[Budget: ${formData.budget}]\n\n${formData.message}`;
+
       const res = await fetch("/api/contact", {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
         },
-
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: combinedMessage,
+        }),
       });
 
       if (res.ok) {
-        alert("Message sent successfully!");
-
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
-        });
-
-        setOpen(false);
+        setSubmitted(true);
+        setTimeout(() => {
+          setSubmitted(false);
+          setFormData({
+            name: "",
+            email: "",
+            budget: "$1,500 - $3,000",
+            message: "",
+          });
+          setOpen(false);
+        }, 3000);
+      } else {
+        alert("Submission failed. Please try again or email us directly.");
       }
     } catch (err) {
-      alert("Something went wrong.");
+      alert("Something went wrong. Please check your connection.");
     } finally {
       setLoading(false);
     }
@@ -102,112 +84,140 @@ export default function ContactModal({ open, setOpen }) {
       {open && (
         <motion.div
           key="contact-backdrop"
-          variants={backdropVariants}
-          initial="hidden"
-          animate="show"
-          exit="exit"
-          transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/70 backdrop-blur-md"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
           <motion.div
-            variants={modalVariants}
-            initial="hidden"
-            animate="show"
-            exit="exit"
-            className="relative w-full max-w-xl rounded-[32px] border border-white/10 bg-[#0a0a0a] p-8 shadow-[0_0_80px_rgba(220,38,38,0.15)]"
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full max-w-xl rounded-[32px] border border-white/10 bg-[#0a0a0d] p-6 sm:p-8 shadow-[0_0_90px_rgba(220,38,38,0.2)]"
           >
-            <motion.button
+            <button
               onClick={() => setOpen(false)}
-              whileHover={{ scale: 1.1, rotate: 90 }}
-              whileTap={{ scale: 0.9 }}
-              transition={{ duration: 0.2 }}
-              className="absolute right-5 top-5 text-white/40 transition hover:text-white"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/50 transition hover:bg-white/15 hover:text-white"
             >
-              <X />
-            </motion.button>
+              <X size={18} />
+            </button>
 
-            <motion.h2
-              variants={fieldVariants}
-              className="text-3xl font-bold text-white"
-            >
-              Start Your Project
-            </motion.h2>
+            {submitted ? (
+              <div className="py-12 text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mb-4">
+                  <CheckCircle2 size={36} />
+                </div>
+                <h3 className="text-2xl font-bold text-white">Message Delivered!</h3>
+                <p className="mt-2 text-sm text-white/60">
+                  Thank you for reaching out. Our strategy team will review your inquiry
+                  and respond within 12 hours.
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1 text-xs font-semibold text-red-400 w-fit mb-2">
+                  <Sparkles size={14} /> Start A Conversation
+                </div>
+                <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                  Let’s Build Something Exceptional
+                </h2>
+                <p className="mt-1 text-xs text-white/50">
+                  Tell us about your project goals and we will craft a tailored execution roadmap.
+                </p>
 
-            <motion.p
-              variants={fieldVariants}
-              className="mt-3 text-white/50"
-            >
-              Tell us about your idea and we&apos;ll get back to you.
-            </motion.p>
+                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Sarah Jenkins"
+                      required
+                      value={formData.name}
+                      onChange={(e) =>
+                        setFormData({ ...formData, name: e.target.value })
+                      }
+                      className="h-12 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white outline-none transition-all duration-300 focus:border-red-500/50 focus:bg-white/[0.06]"
+                    />
+                  </div>
 
-            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-              <motion.div variants={fieldVariants}>
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  required
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      name: e.target.value,
-                    })
-                  }
-                  className="h-14 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 text-white outline-none transition-all duration-300 focus:border-red-500/40 focus:shadow-[0_0_20px_rgba(220,38,38,0.08)]"
-                />
-              </motion.div>
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
+                      Work Email
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="sarah@company.com"
+                      required
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                      className="h-12 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-sm text-white outline-none transition-all duration-300 focus:border-red-500/50 focus:bg-white/[0.06]"
+                    />
+                  </div>
 
-              <motion.div variants={fieldVariants}>
-                <input
-                  type="email"
-                  placeholder="Your Email"
-                  required
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      email: e.target.value,
-                    })
-                  }
-                  className="h-14 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 text-white outline-none transition-all duration-300 focus:border-red-500/40 focus:shadow-[0_0_20px_rgba(220,38,38,0.08)]"
-                />
-              </motion.div>
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
+                      Estimated Investment Budget
+                    </label>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {budgetRanges.map((b) => (
+                        <button
+                          type="button"
+                          key={b}
+                          onClick={() => setFormData({ ...formData, budget: b })}
+                          className={`rounded-xl border py-2 text-center text-xs transition-all ${
+                            formData.budget === b
+                              ? "border-red-500 bg-red-500/20 font-semibold text-white"
+                              : "border-white/10 bg-white/[0.02] text-white/60 hover:bg-white/5"
+                          }`}
+                        >
+                          {b}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-              <motion.div variants={fieldVariants}>
-                <textarea
-                  placeholder="Project Details"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      message: e.target.value,
-                    })
-                  }
-                  className="w-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-white outline-none transition-all duration-300 focus:border-red-500/40 focus:shadow-[0_0_20px_rgba(220,38,38,0.08)]"
-                />
-              </motion.div>
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
+                      Project Details
+                    </label>
+                    <textarea
+                      placeholder="Describe your vision, goals, and target launch timeframe..."
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                      className="w-full rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white outline-none transition-all duration-300 focus:border-red-500/50 focus:bg-white/[0.06]"
+                    />
+                  </div>
 
-              <motion.div variants={fieldVariants}>
-                <motion.button
-                  type="submit"
-                  disabled={loading}
-                  whileHover={{ scale: 1.02, boxShadow: "0 0 40px rgba(220,38,38,0.3)" }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-red-600 font-semibold text-white transition-colors duration-300 hover:bg-red-500 disabled:opacity-60"
-                >
-                  {loading ? (
-                    <span className="loading-spinner" />
-                  ) : (
-                    "Send Message"
-                  )}
-                </motion.button>
-              </motion.div>
-            </form>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 font-bold text-white shadow-[0_0_30px_rgba(220,38,38,0.3)] transition-all duration-300 hover:scale-[1.01] hover:shadow-[0_0_40px_rgba(220,38,38,0.5)] disabled:opacity-60"
+                  >
+                    {loading ? (
+                      <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    ) : (
+                      <>
+                        <span>Submit Project Proposal</span>
+                        <Send size={16} />
+                      </>
+                    )}
+                  </button>
+                </form>
+              </>
+            )}
           </motion.div>
         </motion.div>
       )}

@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ArrowUpRight, ArrowUp, Clock, Globe2, ShieldCheck, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -43,154 +44,197 @@ const socialLinks = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
 export default function Footer() {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      const options = {
+        timeZone: "Asia/Karachi",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      };
+      setTime(now.toLocaleTimeString("en-US", options));
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="border-t border-white/10 bg-black">
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-50px" }}
-        className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-3 md:px-8"
-      >
-        <motion.div variants={itemVariants}>
-          <Image
-            src="/assets/Picture1.png"
-            alt="Logo"
-            width={90}
-            height={90}
-            priority
-            className="h-20 w-20 object-contain drop-shadow-[0_0_25px_rgba(255,255,255,0.2)]"
-          />
+    <footer className="relative border-t border-white/10 bg-[#030305] text-white">
+      {/* Glow highlight bar */}
+      <div className="absolute top-0 left-1/2 h-[1px] w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-red-500/40 to-transparent" />
 
-          <p className="mt-4 max-w-sm text-sm leading-6 text-white/55">
-            Premium digital experiences, brand systems, websites, automation,
-            and growth solutions built with strategy first.
-          </p>
+      <div className="mx-auto max-w-7xl px-4 py-16 md:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Brand Col */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/assets/Picture1.png"
+                alt="Logo"
+                width={56}
+                height={56}
+                priority
+                className="h-14 w-14 object-contain drop-shadow-[0_0_25px_rgba(220,38,38,0.4)]"
+              />
+              <div>
+                <p className="text-base font-bold tracking-[0.25em] text-white">
+                  SOLUTIONS
+                </p>
+                <p className="-mt-1 text-xs font-semibold tracking-[0.3em] text-red-500">
+                  INSIDE OUT
+                </p>
+              </div>
+            </div>
 
-          <div className="mt-6 flex items-center gap-3">
-            {socialLinks.map((item, i) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                aria-label={item.name}
-                initial={{ opacity: 0, scale: 0.7 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                  delay: 0.3 + i * 0.08,
-                  duration: 0.4,
-                  type: "spring",
-                  stiffness: 300,
-                  damping: 20,
-                }}
-                whileHover={{
-                  scale: 1.15,
-                  y: -2,
-                  transition: { duration: 0.2 },
-                }}
-                whileTap={{ scale: 0.9 }}
-                className="group flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-white/50 transition duration-300 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400"
-              >
-                <span className="transition duration-300 group-hover:scale-110">
-                  {item.svg}
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
+              High-performance digital engineering agency building world-class websites,
+              scalable SaaS software, viral content strategies, and strategic brand systems.
+            </p>
+
+            {/* System Status & Time badges */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-400">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-              </motion.a>
-            ))}
+                All Systems Operational
+              </div>
+
+              {time && (
+                <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-mono text-white/70">
+                  <Clock size={13} className="text-red-400" />
+                  <span>PK {time} (UTC+5)</span>
+                </div>
+              )}
+            </div>
+
+            {/* Social Icons */}
+            <div className="mt-8 flex items-center gap-3">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.name}
+                  className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white/60 transition-all duration-300 hover:border-red-500/40 hover:bg-red-500/15 hover:text-red-400 hover:scale-110"
+                >
+                  {item.svg}
+                </a>
+              ))}
+            </div>
           </div>
-        </motion.div>
 
-        <motion.div variants={itemVariants}>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
-            Company
-          </h4>
-
-          <div className="mt-4 flex flex-col gap-3 text-sm text-white/60">
-            <a href="#services" className="transition-colors duration-200 hover:text-white">
-              Services
-            </a>
-            <a href="#content" className="transition-colors duration-200 hover:text-white">
-              Content Creation
-            </a>
-            <a href="#work" className="transition-colors duration-200 hover:text-white">
-              Work
-            </a>
-            <a href="#process" className="transition-colors duration-200 hover:text-white">
-              Process
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.div variants={itemVariants}>
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
-              Contact
+          {/* Links Col 1 */}
+          <div className="lg:col-span-3">
+            <h4 className="text-xs font-bold uppercase tracking-[0.25em] text-white/40">
+              Navigation
             </h4>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/60">
+              <li>
+                <a href="#home" className="transition hover:text-red-400">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="transition hover:text-red-400">
+                  Services
+                </a>
+              </li>
+              <li>
+                <a href="#estimator" className="transition hover:text-red-400">
+                  Project Estimator
+                </a>
+              </li>
+              <li>
+                <a href="#content" className="transition hover:text-red-400">
+                  Content Creation
+                </a>
+              </li>
+              <li>
+                <a href="#work" className="transition hover:text-red-400">
+                  Featured Work
+                </a>
+              </li>
+              <li>
+                <a href="#process" className="transition hover:text-red-400">
+                  Agency Process
+                </a>
+              </li>
+            </ul>
+          </div>
 
-            <div className="mt-4 flex flex-col gap-3">
+          {/* Links Col 2: Contact */}
+          <div className="lg:col-span-4">
+            <h4 className="text-xs font-bold uppercase tracking-[0.25em] text-white/40">
+              Get In Touch
+            </h4>
+            <div className="mt-4 space-y-3">
               <a
                 href="mailto:solutionsio.pk@gmail.com"
-                className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white"
+                className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3.5 text-sm text-white/80 transition hover:border-red-500/40 hover:bg-white/[0.06]"
               >
-                solutionsio.pk@gmail.com
-                <ArrowUpRight size={16} />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
+                  <Mail size={16} />
+                </div>
+                <div>
+                  <p className="text-[10px] font-mono text-white/40 uppercase">
+                    Email Inquiry
+                  </p>
+                  <p className="font-medium text-white group-hover:text-red-400 transition">
+                    solutionsio.pk@gmail.com
+                  </p>
+                </div>
+                <ArrowUpRight size={16} className="ml-auto text-white/40 group-hover:text-white" />
               </a>
 
               <a
                 href="tel:+923343808790"
-                className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white"
+                className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3.5 text-sm text-white/80 transition hover:border-red-500/40 hover:bg-white/[0.06]"
               >
-                +92-334-3808790
-                <ArrowUpRight size={16} />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
+                  <Phone size={16} />
+                </div>
+                <div>
+                  <p className="text-[10px] font-mono text-white/40 uppercase">
+                    Direct Call / WhatsApp
+                  </p>
+                  <p className="font-medium text-white group-hover:text-red-400 transition">
+                    +92-334-3808790
+                  </p>
+                </div>
+                <ArrowUpRight size={16} className="ml-auto text-white/40 group-hover:text-white" />
               </a>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
 
-      {/* Animated divider */}
-      <motion.div
-        initial={{ scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-7xl origin-center"
-      >
-        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      </motion.div>
+        {/* Bottom Bar */}
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+          <p className="text-xs text-white/40 text-center sm:text-left">
+            © {new Date().getFullYear()} Solutions Inside Out. Engineered for high impact.
+          </p>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="py-5 text-center text-xs text-white/35"
-      >
-        © {new Date().getFullYear()} Solutions Inside Out. All rights reserved.
-      </motion.div>
+          <button
+            onClick={scrollToTop}
+            className="group flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80 transition hover:border-red-500/40 hover:bg-red-500/20 hover:text-white"
+          >
+            <span>Back to top</span>
+            <ArrowUp size={14} className="transition-transform group-hover:-translate-y-1" />
+          </button>
+        </div>
+      </div>
     </footer>
   );
 }
