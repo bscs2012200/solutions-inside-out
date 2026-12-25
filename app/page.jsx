@@ -170,6 +170,8 @@ const portfolioItems = [
     impact: "+180% User Retention",
     accent: "#dc2626",
     link: "https://autopro.pk/",
+    image: "/assets/autopro.webp",
+    imageAlt: "Autopro.pk automotive marketplace preview",
     techs: ["Next.js", "Tailwind CSS", "SEO Suite", "Node.js"],
   },
   {
@@ -180,6 +182,8 @@ const portfolioItems = [
     impact: "10x Operational Speed",
     accent: "#9333ea",
     link: "https://bizflowerp.com/",
+    image: "/assets/bizflow-erp.webp",
+    imageAlt: "BizFlow ERP SaaS platform preview",
     techs: ["React", "Custom API", "PostgreSQL", "Cloud Infra"],
   },
   {
@@ -190,6 +194,8 @@ const portfolioItems = [
     impact: "99.9% Uptime",
     accent: "#ea580c",
     link: "https://urbanturf.pk/",
+    image: "/assets/urban-turf.webp",
+    imageAlt: "Urban Turf booking platform preview",
     techs: ["Full Stack", "Payment API", "Mobile Responsive", "Analytics"],
   },
 ];
@@ -630,8 +636,18 @@ export default function HomePage() {
               >
                 <div>
                   {item.image && (
-                    <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10">
-                      <Image src={item.image} alt={item.imageAlt || item.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+                    <div
+                      className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10"
+                      style={{ background: `linear-gradient(135deg, ${item.accent}55, rgba(0,0,0,0.85))` }}
+                    >
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt || item.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                      />
                     </div>
                   )}
                   <div className="flex flex-wrap items-center justify-between gap-2">

@@ -51,3 +51,7 @@ remove in `app/page.jsx` (`statsData`) if needed.
 
 Build and lint pass. Apply with:
 `git apply solutions-inside-out-pkr-pricing.patch` then commit/push.
+
+## Preview fixes (2026-12-25)
+- Portfolio: only Khirad-O-Khaas had a preview image; Autopro.pk, BizFlow ERP and Urban Turf cards had none, so no preview showed. Added branded preview images (`public/assets/autopro.webp`, `bizflow-erp.webp`, `urban-turf.webp`) and wired them into `portfolioItems` in `app/page.jsx`. Replace any of them with a real screenshot later by overwriting the file (same name). Cards now have an accent-gradient fallback + onError hide, so a missing image never shows a broken icon.
+- Reels: Facebook iframe embeds showed "Video unavailable" to logged-out visitors, and reel 990960046891744 is deleted/unavailable. Removed the deleted reel; the 2 surviving reels (Bao's World, Nature's Fury) are now thumbnail play-cards linking out to Facebook. Edit in `defaultVideos` in `components/ui/ContentCarousel.jsx` — paste new reel `link` and optional `thumbnail` image path there.

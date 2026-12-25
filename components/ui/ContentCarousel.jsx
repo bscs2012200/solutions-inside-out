@@ -18,46 +18,37 @@ const YoutubeIcon = ({ className = "h-5 w-5 fill-current" }) => (
 );
 
 /**
- * SAMPLE VIDEOS ARRAY
- * You can add as many videos/reels as you like below.
- * Simply copy one of the objects and update title, description, and iframeSrc (or raw html embed).
+ * SHOWCASE VIDEOS — edit here.
+ * Facebook reel embeds show "Video unavailable" to logged-out visitors
+ * (and break completely when a reel is deleted), so reels are shown as
+ * thumbnail cards that link out to Facebook instead of iframes.
+ * To add a reel: copy an entry, set `link` to the reel URL, and
+ * optionally `thumbnail` to an image in /public/assets (e.g.
+ * "/assets/reel-1.webp"). Without a thumbnail a branded play card shows.
+ * Removed 2026-12-25: reel 990960046891744 (deleted/unavailable).
  */
 export const defaultVideos = [
   {
     id: "fb-reel-1",
-    title: "Facebook Reel Showcase #1",
+    title: "Bao's World — Facebook Reel",
     subtitle: "High-Engagement Short-Form Video",
     platform: "Facebook Reel",
     Icon: FacebookIcon,
     accent: "#1877F2",
-    iframeSrc:
-      "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F866788526296379%2F&show_text=false&width=267&t=0",
-    width: 267,
-    height: 476,
+    link: "https://www.facebook.com/reel/866788526296379/",
+    thumbnail: "",
+    isReelCard: true,
   },
   {
     id: "fb-reel-2",
-    title: "Facebook Reel Showcase #2",
+    title: "Nature's Fury — Facebook Reel",
     subtitle: "Viral Content & Audience Engagement",
     platform: "Facebook Reel",
     Icon: FacebookIcon,
     accent: "#1877F2",
-    iframeSrc:
-      "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4354714588076674%2F&show_text=false&width=267&t=0",
-    width: 267,
-    height: 476,
-  },
-  {
-    id: "fb-reel-3",
-    title: "Facebook Reel Showcase #3",
-    subtitle: "Financial Insights & Creative Production",
-    platform: "Facebook Reel",
-    Icon: FacebookIcon,
-    accent: "#1877F2",
-    iframeSrc:
-      "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F990960046891744%2F&show_text=false&width=267&t=0",
-    width: 267,
-    height: 476,
+    link: "https://www.facebook.com/reel/4354714588076674/",
+    thumbnail: "",
+    isReelCard: true,
   },
   {
     id: "youtube-channel-highlight",
@@ -139,7 +130,34 @@ export default function ContentCarousel({ videos = defaultVideos }) {
               transition={{ duration: 0.35, ease: "easeOut" }}
               className="flex flex-col items-center justify-center w-full"
             >
-              {currentVideo.iframeSrc ? (
+              {currentVideo.isReelCard ? (
+                <a
+                  href={currentVideo.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Watch ${currentVideo.title} on Facebook (opens in a new tab)`}
+                  className="group relative flex aspect-[9/16] w-[267px] max-w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#1877F2]/30 via-black/70 to-black shadow-2xl"
+                >
+                  {currentVideo.thumbnail ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={currentVideo.thumbnail}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover"
+                      onError={(e) => { e.currentTarget.style.display = "none"; }}
+                    />
+                  ) : null}
+                  <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-lg shadow-[#1877F2]/40 transition group-hover:scale-110">
+                    <Play size={28} className="ml-1 fill-current" />
+                  </span>
+                  <span className="relative z-10 mt-5 px-6 text-center text-sm font-semibold text-white">
+                    Watch on Facebook
+                  </span>
+                  <span className="relative z-10 mt-1 flex items-center gap-1 text-xs text-white/60">
+                    Opens in a new tab <ExternalLink size={12} />
+                  </span>
+                </a>
+              ) : currentVideo.iframeSrc ? (
                 <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black flex justify-center items-center p-2">
                   <iframe
                     src={currentVideo.iframeSrc}
