@@ -261,7 +261,7 @@ const testimonialsData = [
 const statsData = [
   { value: "50+", label: "Projects Completed", desc: "Delivered across web, app, and brand systems" },
   { value: "99.8%", label: "Client Satisfaction", desc: "Based on post-launch performance audits" },
-  { value: "$5M+", label: "Client Growth", desc: "Revenue generated for partner brands" },
+  { value: "Rs 14 Crore+", label: "Client Growth", desc: "Revenue generated for partner brands" },
   { value: "10+", label: "Monetized Channels", desc: "Active video & media production assets" },
 ];
 

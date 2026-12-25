@@ -12,52 +12,7 @@ import {
   Layers,
   Zap,
 } from "lucide-react";
-
-const serviceOptions = [
-  {
-    id: "web-dev",
-    name: "Web Development",
-    basePrice: 1200,
-    time: "2-4 Weeks",
-    desc: "Custom Next.js website with high-performance UI & SEO",
-  },
-  {
-    id: "software",
-    name: "Software & SaaS",
-    basePrice: 2800,
-    time: "4-8 Weeks",
-    desc: "Full-stack scalable web app or enterprise platform",
-  },
-  {
-    id: "branding",
-    name: "Branding & UI/UX",
-    basePrice: 800,
-    time: "1-3 Weeks",
-    desc: "Visual identity, design system & Figma prototypes",
-  },
-  {
-    id: "marketing",
-    name: "SEO & Digital Ads",
-    basePrice: 600,
-    time: "Monthly Growth",
-    desc: "Full-funnel campaign, organic growth & audit",
-  },
-  {
-    id: "content",
-    name: "Content & Video",
-    basePrice: 900,
-    time: "Flexible Pack",
-    desc: "High-retention Reels, YouTube edits & management",
-  },
-];
-
-const scopeAddons = [
-  { id: "cms", name: "Custom CMS & Admin Panel", price: 400 },
-  { id: "animations", name: "3D & Advanced Micro-animations", price: 350 },
-  { id: "payments", name: "E-Commerce & Payment Gateway", price: 500 },
-  { id: "seo-boost", name: "Pro SEO & Speed Optimization", price: 300 },
-  { id: "priority", name: "Express Rush Delivery (2x Speed)", price: 600 },
-];
+import { serviceOptions, scopeAddons, formatPKR } from "@/lib/pricing";
 
 export default function ProjectEstimator({ onOpenContact }) {
   const [selectedService, setSelectedService] = useState(serviceOptions[0]);
@@ -97,8 +52,8 @@ export default function ProjectEstimator({ onOpenContact }) {
             Estimated Investment
           </p>
           <p className="text-3xl font-extrabold text-red-500">
-            ${calculatedTotal.toLocaleString()}
-            <span className="text-xs font-normal text-white/40"> USD</span>
+            {formatPKR(calculatedTotal)}
+            <span className="text-xs font-normal text-white/40"> PKR</span>
           </p>
         </div>
       </div>
@@ -136,7 +91,7 @@ export default function ProjectEstimator({ onOpenContact }) {
                   </p>
                   <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px]">
                     <span className="font-mono text-red-400">
-                      From ${srv.basePrice}
+                      From {formatPKR(srv.basePrice)}
                     </span>
                     <span className="text-white/40">{srv.time}</span>
                   </div>
@@ -176,7 +131,7 @@ export default function ProjectEstimator({ onOpenContact }) {
                     <span className="text-sm font-medium">{addon.name}</span>
                   </div>
                   <span className="font-mono text-xs text-red-400">
-                    +${addon.price}
+                     +{formatPKR(addon.price)}
                   </span>
                 </button>
               );
@@ -239,7 +194,7 @@ export default function ProjectEstimator({ onOpenContact }) {
               Lock In Estimate & Start <ArrowRight size={18} />
             </button>
             <a
-              href={`https://wa.me/923343808790?text=${encodeURIComponent(`Hi Solutions Inside Out, I used your cost calculator: ${selectedService.name}, estimated $${calculatedTotal.toLocaleString()} USD, ${selectedAddons.length} add-on(s). I'd like to discuss this project.`)}`}
+              href={`https://wa.me/923343808790?text=${encodeURIComponent(`Hi Solutions Inside Out, I used your cost calculator: ${selectedService.name}, estimated ${formatPKR(calculatedTotal)} PKR, ${selectedAddons.length} add-on(s). I'd like to discuss this project.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-6 py-3.5 text-sm font-bold text-emerald-400 transition-all duration-300 hover:bg-emerald-500/20"

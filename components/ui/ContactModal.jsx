@@ -3,13 +3,7 @@
 import { useState } from "react";
 import { X, CheckCircle2, Sparkles, Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const budgetRanges = [
-  "$500 - $1,500",
-  "$1,500 - $3,000",
-  "$3,000 - $5,000",
-  "$5,000+",
-];
+import { budgetRanges, defaultBudget, formatPKR } from "@/lib/pricing";
 
 export default function ContactModal({ open, setOpen, prefilledData }) {
   const [loading, setLoading] = useState(false);
@@ -18,7 +12,7 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    budget: "$1,500 - $3,000",
+    budget: defaultBudget,
     message: "",
   });
 
@@ -32,9 +26,9 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
         ...prev,
         message: `Hi Solutions Inside Out team,\n\nI'm interested in ${
           prefilledData.service
-        } (Estimated budget: $${
+        } (Estimated budget: ${
           prefilledData.estimate
-            ? prefilledData.estimate.toLocaleString()
+            ? formatPKR(prefilledData.estimate)
             : "custom"
         }).\n\nHere are details about my project: `,
       }));
@@ -68,7 +62,7 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
           setFormData({
             name: "",
             email: "",
-            budget: "$1,500 - $3,000",
+            budget: defaultBudget,
             message: "",
           });
           setOpen(false);
