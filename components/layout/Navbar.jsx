@@ -63,7 +63,7 @@ export default function Navbar({ onOpenContact }) {
             <div className="relative">
               <Image
                 src="/assets/Picture1.png"
-                alt="Logo"
+                alt="Solutions Inside Out logo"
                 width={44}
                 height={44}
                 priority

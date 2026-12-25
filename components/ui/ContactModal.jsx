@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { X, CheckCircle2, Sparkles, Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -22,8 +22,12 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
     message: "",
   });
 
-  useEffect(() => {
-    if (prefilledData && prefilledData.service) {
+  // Apply calculator/service prefill when it changes (render-time
+  // state adjustment, per React docs — avoids an effect cascade).
+  const [lastPrefill, setLastPrefill] = useState(null);
+  if (prefilledData && prefilledData !== lastPrefill) {
+    setLastPrefill(prefilledData);
+    if (prefilledData.service) {
       setFormData((prev) => ({
         ...prev,
         message: `Hi Solutions Inside Out team,\n\nI'm interested in ${
@@ -35,7 +39,7 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
         }).\n\nHere are details about my project: `,
       }));
     }
-  }, [prefilledData]);
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -101,6 +105,7 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
             className="relative w-full max-w-xl rounded-[32px] border border-white/10 bg-[#0a0a0d] p-6 sm:p-8 shadow-[0_0_90px_rgba(220,38,38,0.2)]"
           >
             <button
+              aria-label="Close contact form"
               onClick={() => setOpen(false)}
               className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/50 transition hover:bg-white/15 hover:text-white"
             >
@@ -132,10 +137,11 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
+                    <label htmlFor="cm-name" className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
                       Your Name
                     </label>
                     <input
+                      id="cm-name"
                       type="text"
                       placeholder="e.g. Sarah Jenkins"
                       required
@@ -148,10 +154,11 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
+                    <label htmlFor="cm-email" className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
                       Work Email
                     </label>
                     <input
+                      id="cm-email"
                       type="email"
                       placeholder="sarah@company.com"
                       required
@@ -186,10 +193,11 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
+                    <label htmlFor="cm-message" className="block text-[11px] font-mono uppercase tracking-wider text-white/50 mb-1.5">
                       Project Details
                     </label>
                     <textarea
+                      id="cm-message"
                       placeholder="Describe your vision, goals, and target launch timeframe..."
                       required
                       rows={4}
@@ -215,6 +223,15 @@ export default function ContactModal({ open, setOpen, prefilledData }) {
                       </>
                     )}
                   </button>
+
+                  <a
+                    href={`https://wa.me/923343808790?text=${encodeURIComponent(`Hi Solutions Inside Out, I'm ${formData.name || "..."}. Budget: ${formData.budget}. ${formData.message}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 font-bold text-emerald-400 transition-all duration-300 hover:bg-emerald-500/20"
+                  >
+                    Or Send via WhatsApp
+                  </a>
                 </form>
               </>
             )}

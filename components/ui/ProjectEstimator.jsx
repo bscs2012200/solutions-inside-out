@@ -61,7 +61,7 @@ const scopeAddons = [
 
 export default function ProjectEstimator({ onOpenContact }) {
   const [selectedService, setSelectedService] = useState(serviceOptions[0]);
-  const [selectedAddons, setSelectedAddons] = useState(["cms", "seo-boost"]);
+  const [selectedAddons, setSelectedAddons] = useState([]);
 
   const toggleAddon = (id) => {
     setSelectedAddons((prev) =>
@@ -115,6 +115,7 @@ export default function ProjectEstimator({ onOpenContact }) {
               return (
                 <button
                   key={srv.id}
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedService(srv)}
                   className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-300 ${
                     isSelected
@@ -154,6 +155,7 @@ export default function ProjectEstimator({ onOpenContact }) {
               return (
                 <button
                   key={addon.id}
+                  aria-pressed={isChecked}
                   onClick={() => toggleAddon(addon.id)}
                   className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-all duration-200 ${
                     isChecked
@@ -236,6 +238,14 @@ export default function ProjectEstimator({ onOpenContact }) {
             >
               Lock In Estimate & Start <ArrowRight size={18} />
             </button>
+            <a
+              href={`https://wa.me/923343808790?text=${encodeURIComponent(`Hi Solutions Inside Out, I used your cost calculator: ${selectedService.name}, estimated $${calculatedTotal.toLocaleString()} USD, ${selectedAddons.length} add-on(s). I'd like to discuss this project.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-6 py-3.5 text-sm font-bold text-emerald-400 transition-all duration-300 hover:bg-emerald-500/20"
+            >
+              Send This Estimate on WhatsApp
+            </a>
             <p className="mt-2 text-center text-[10px] text-white/40">
               No immediate payment required. Non-binding preliminary estimate.
             </p>

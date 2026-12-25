@@ -7,15 +7,6 @@ import { motion } from "framer-motion";
 
 const socialLinks = [
   {
-    name: "LinkedIn",
-    href: "#",
-    svg: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
-        <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.9-2.2 4-2.2 4.3 0 5.1 2.8 5.1 6.5V24h-4v-8.4c0-2 0-4.6-2.8-4.6s-3.2 2.2-3.2 4.4V24H8V8z" />
-      </svg>
-    ),
-  },
-  {
     name: "Instagram",
     href: "https://www.instagram.com/solutions.io/",
     svg: (
@@ -30,15 +21,6 @@ const socialLinks = [
     svg: (
       <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
         <path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.7.3-1 1-1z" />
-      </svg>
-    ),
-  },
-  {
-    name: "X",
-    href: "#",
-    svg: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
-        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.2L6.2 22H3.1l7.3-8.4L2.8 2h6.4l4.5 6.5L18.9 2zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20z" />
       </svg>
     ),
   },
@@ -80,7 +62,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <Image
                 src="/assets/Picture1.png"
-                alt="Logo"
+                alt="Solutions Inside Out logo"
                 width={56}
                 height={56}
                 priority
@@ -97,8 +79,8 @@ export default function Footer() {
             </div>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
-              High-performance digital engineering agency building world-class websites,
-              scalable SaaS software, viral content strategies, and strategic brand systems.
+              Digital agency based in Karachi, Pakistan, building high-converting websites,
+              e-commerce stores, scalable SaaS software, and viral content strategies.
             </p>
 
             {/* System Status & Time badges */}
@@ -200,7 +182,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="tel:+923343808790"
+                href="https://wa.me/923343808790?text=Hi%20Solutions%20Inside%20Out%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"
                 className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3.5 text-sm text-white/80 transition hover:border-red-500/40 hover:bg-white/[0.06]"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
@@ -223,7 +205,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-xs text-white/40 text-center sm:text-left">
-            © {new Date().getFullYear()} Solutions Inside Out. Engineered for high impact.
+            © {new Date().getFullYear()} Solutions Inside Out, Karachi, Pakistan. Engineered for high impact.
           </p>
 
           <button

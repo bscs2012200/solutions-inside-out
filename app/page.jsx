@@ -5,6 +5,8 @@ import ContactModal from "@/components/ui/ContactModal";
 import ContentCarousel from "@/components/ui/ContentCarousel";
 import TechStackMarquee from "@/components/ui/TechStackMarquee";
 import ProjectEstimator from "@/components/ui/ProjectEstimator";
+import ContactForm from "@/components/ui/ContactForm";
+import Image from "next/image";
 
 import {
   ArrowRight,
@@ -149,6 +151,18 @@ const servicesData = [
 
 const portfolioItems = [
   {
+    title: "Khirad-O-Khaas",
+    category: "web",
+    tag: "E-Commerce Store & Custom Theme",
+    desc: "A herbal hair-care WooCommerce store with a fully custom-coded WordPress theme — animated botanical hero, Instagram review testimonial carousel, and a cash-on-delivery checkout built for the Pakistani market.",
+    impact: "Zero paid plugins — fully custom-coded",
+    accent: "#0F3D24",
+    link: "https://www.khirad-o-khaas.com",
+    image: "/assets/khirad-o-khaas.webp",
+    imageAlt: "Khirad-O-Khaas herbal hair-care store homepage",
+    techs: ["WordPress", "WooCommerce", "Custom Theme", "PHP/CSS/JS"],
+  },
+  {
     title: "Autopro.pk",
     category: "web",
     tag: "Automotive Marketplace & Web Platform",
@@ -175,7 +189,7 @@ const portfolioItems = [
     desc: "Interactive turf booking system with live slot reservations, automated notifications, and digital payment gateway integration.",
     impact: "99.9% Uptime",
     accent: "#ea580c",
-    link: "https://urbanturf.pk/booking/",
+    link: "https://urbanturf.pk/",
     techs: ["Full Stack", "Payment API", "Mobile Responsive", "Analytics"],
   },
 ];
@@ -207,30 +221,40 @@ const processSteps = [
   },
 ];
 
+// ─────────────────────────────────────────
+//  TESTIMONIALS — edit here.
+//  Replace each entry with the client's REAL name, role/company and
+//  exact words once you have their permission. `tag` = project/service,
+//  `initial` = avatar letter (swap for a photo later if you add one).
+//  Do not publish invented names or metrics — credibility is the point.
+// ─────────────────────────────────────────
 const testimonialsData = [
   {
-    name: "Michael Carter",
-    role: "Founder, Enterprise SaaS",
-    initial: "M",
-    text: "Solutions Inside Out completely transformed our web presence and software flow. Their attention to detail and engineering speed is unmatched.",
+    name: "Khirad-O-Khaas",
+    role: "Herbal Hair-Care Store Owner",
+    initial: "K",
+    tag: "WooCommerce Store",
+    // PLACEHOLDER WORDING — confirm/replace with the client's real words.
+    text: "Our store was built exactly the way we wanted — a custom design with our Instagram customer reviews right on the homepage, and cash-on-delivery ordering that just works for our customers.",
     rating: 5,
-    metric: "3.4x Conversion Growth",
   },
   {
-    name: "Sarah Khan",
-    role: "Marketing Director",
-    initial: "S",
-    text: "The UI quality, micro-interactions, and animations feel world-class. Our visitor engagement went through the roof after launch.",
+    name: "Automotive Marketplace Client",
+    role: "Autopro.pk",
+    initial: "A",
+    tag: "Web Platform",
+    // PLACEHOLDER — replace with a real quote from this client.
+    text: "A fast, clean platform that makes it easy for buyers to discover vehicles and for our team to capture and follow up on leads.",
     rating: 5,
-    metric: "+210% Organic Traffic",
   },
   {
-    name: "Hamza Ahmed",
-    role: "Content & Media Creator",
-    initial: "H",
-    text: "They managed our entire video production pipeline seamlessly. From scriptwriting to viral reel edits, the results speak for themselves.",
+    name: "Sports Venue Client",
+    role: "Urban Turf, Karachi",
+    initial: "U",
+    tag: "Booking Platform",
+    // PLACEHOLDER — replace with a real quote from this client.
+    text: "Court bookings, slot pricing and customer notifications now run through one system instead of phone calls and spreadsheets.",
     rating: 5,
-    metric: "1.2M+ Monthly Views",
   },
 ];
 
@@ -594,7 +618,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
             {filteredPortfolio.map((item, idx) => (
               <motion.div
                 key={item.title}
@@ -605,7 +629,12 @@ export default function HomePage() {
                 className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-black/70 p-7 backdrop-blur-xl transition-all duration-500 hover:border-red-500/40 hover:shadow-[0_0_60px_rgba(220,38,38,0.15)]"
               >
                 <div>
-                  <div className="flex items-center justify-between">
+                  {item.image && (
+                    <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10">
+                      <Image src={item.image} alt={item.imageAlt || item.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-mono text-white/70">
                       {item.tag}
                     </span>
@@ -727,7 +756,7 @@ export default function HomePage() {
               What Partners Say About Us
             </h2>
             <p className="mt-3 max-w-2xl mx-auto text-sm text-white/60 sm:text-base">
-              Real results delivered for founders, marketing directors, and media creators worldwide.
+              Feedback from the brands and businesses we build for.
             </p>
           </div>
 
@@ -749,8 +778,9 @@ export default function HomePage() {
                     ))}
                   </div>
 
-                  <p className="text-sm italic text-white/80 leading-relaxed">
-                    &ldquo;{t.text}&rdquo;
+                  <span aria-hidden="true" className="block font-serif text-5xl leading-none text-red-500/50">&ldquo;</span>
+                  <p className="mt-1 text-sm italic text-white/80 leading-relaxed">
+                    {t.text}
                   </p>
                 </div>
 
@@ -764,11 +794,55 @@ export default function HomePage() {
                       <p className="text-xs text-white/50">{t.role}</p>
                     </div>
                   </div>
-                  <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-400">
-                    {t.metric}
+                  <span className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[10px] font-bold text-red-400">
+                    {t.tag}
                   </span>
                 </div>
               </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* ─────────────────────────────────────────
+         ABOUT / FOUNDER STRIP
+      ───────────────────────────────────────── */}
+      <section id="about" className="relative px-4 py-20 md:px-8">
+        <div className="mx-auto max-w-4xl rounded-[32px] border border-white/10 bg-white/[0.02] p-8 text-center backdrop-blur-xl sm:p-12">
+          <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1 text-xs font-semibold text-red-400">
+            <Users size={14} /> Who You Work With
+          </div>
+          <h2 className="mt-3 text-3xl font-extrabold text-white">Based in Karachi, Building for the World</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">
+            Solutions Inside Out is led by Daniyal Irfan, a full-stack developer with an IT
+            infrastructure background. You deal directly with the person designing and
+            building your product — no account-manager telephone game, no hand-offs into
+            the void.
+          </p>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────
+         FAQ SECTION
+      ───────────────────────────────────────── */}
+      <section id="faq" className="relative px-4 py-20 md:px-8">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-10 text-center">
+            <h2 className="text-3xl font-extrabold text-white sm:text-4xl">Frequently Asked Questions</h2>
+          </div>
+          <div className="space-y-3">
+            {[
+              ["How much does a website or store cost?", "Use the project cost calculator above for an instant estimate. Final pricing depends on scope — you get a fixed quote before we start, with no surprise add-ons."],
+              ["How long does a typical project take?", "A business website usually takes 2–4 weeks, an e-commerce store 3–6 weeks, and custom SaaS 4–8+ weeks depending on features. You get a timeline in your proposal."],
+              ["Do you work with clients outside Pakistan?", "Yes. We are based in Karachi and work remotely with clients worldwide, with WhatsApp and email updates throughout the project."],
+              ["What support do I get after launch?", "Every project includes 30 days of post-launch support for fixes and small adjustments, plus optional monthly maintenance if you want ongoing updates, SEO, or content."],
+              ["Can you redesign my existing website or store?", "Yes — redesigns start with a free audit of your current site, so you know exactly what is costing you customers before committing to a rebuild."],
+            ].map(([q, a]) => (
+              <details key={q} className="group rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-5 backdrop-blur-md">
+                <summary className="cursor-pointer list-none text-sm font-bold text-white marker:hidden">{q}</summary>
+                <p className="mt-3 text-sm leading-relaxed text-white/60">{a}</p>
+              </details>
             ))}
           </div>
         </div>
@@ -801,13 +875,17 @@ export default function HomePage() {
             </button>
 
             <a
-              href="tel:+923343808790"
+              href="https://wa.me/923343808790?text=Hi%20Solutions%20Inside%20Out%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-semibold text-white/90 transition hover:bg-white/10"
             >
-              <PhoneCall size={16} className="text-red-400" />
-              <span>Call Direct: +92-334-3808790</span>
+              <PhoneCall size={16} className="text-emerald-400" />
+              <span>WhatsApp: +92-334-3808790</span>
             </a>
           </div>
+
+          <ContactForm />
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-white/40">
             <span className="flex items-center gap-1.5">
