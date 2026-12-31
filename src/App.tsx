@@ -19,6 +19,7 @@ import {
   tracks,
 } from "./data";
 import "./App.css";
+import brandMark from "../Picture1.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -532,7 +533,7 @@ export default function App() {
         <div className="nav-inner">
           <a className="brand" href="#home" onClick={(event) => anchor(event, "home")} aria-label="Solutions Inside Out home">
             {/* <BrandMark /> */}
-            <img src="./Picture1.webp" alt="brand mark" className="logo"/ >
+            <img src={brandMark} alt="brand mark" className="logo"/ >
             <span>SOLUTIONS<small>INSIDE OUT</small></span>
           </a>
           <nav className={`nav-links ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
@@ -1207,7 +1208,7 @@ export default function App() {
         <div className="container">
           <div className="footer-top"><a className="brand footer-brand" href="#home" onClick={(event) => anchor(event, "home")}>
             {/* <BrandMark /> */}
-            <img src="./Picture1.webp" alt="brand mark" className="logo"/ >
+            <img src={brandMark} alt="brand mark" className="logo"/ >
           <span>SOLUTIONS<small>INSIDE OUT</small></span></a><p>Software, growth and media systems<br />engineered from the inside out.</p><button className="back-top" onClick={() => goTo("home")}><span>BACK TO TOP</span><Icon name="arrowUp" /></button></div>
           <div className="footer-watermark" aria-hidden="true">SIO</div>
           <div className="footer-bottom"><span>© {new Date().getFullYear()} Solutions Inside Out. Karachi, Pakistan.</span><div><a href="#services" onClick={(event) => anchor(event, "services")}>Capabilities</a><a href="#work" onClick={(event) => anchor(event, "work")}>Archive</a><a href="#faq" onClick={(event) => anchor(event, "faq")}>FAQ</a></div><span className="footer-live"><i />STUDIO CLOCK {clock} PKT</span></div>
